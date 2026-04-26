@@ -1,62 +1,58 @@
-"$schema" = "https://yazi-rs.github.io/schemas/theme.json"
-
-# Manager
 [mgr]
-syntect_theme = "~/.config/yazi/theme.tmTheme"
-cwd = { fg = "#27a1b9", bg = "#1a1b26" }
+# NOTE: can be combined with tmTheme (sublime colorshceme file) for preview code highlight
+syntect_theme = "path/to/tmTheme"
+cwd = { fg = "#a9b1d6", italic = true }
 
 # Hovered
 hovered = { bg = "#292e42" }
 preview_hovered = { bg = "#292e42" }
 
 # Find
-find_keyword = { fg = "#16161e", bg = "#ff9e64" }
+find_keyword = { fg = "#16161e", bg = "#ff9e64", bold = true }
 find_position = { fg = "#0db9d7", bg = "#192b38", bold = true }
 
 # Marker
-marker_copied = { fg = "#73daca", bg = "#73daca" }
+marker_copied = { fg = "#9ece6a", bg = "#9ece6a" }
 marker_cut = { fg = "#f7768e", bg = "#f7768e" }
 marker_marked = { fg = "#bb9af7", bg = "#bb9af7" }
 marker_selected = { fg = "#7aa2f7", bg = "#7aa2f7" }
 
-# Tab
-tab_active = { fg = "#c0caf5", bg = "#292e42" }
-tab_inactive = { fg = "#3b4261", bg = "#1a1b26" }
-tab_width = 1
-
 # Count
-count_copied = { fg = "#c0caf5", bg = "#41a6b5" }
-count_cut = { fg = "#c0caf5", bg = "#db4b4b" }
-count_selected = { fg = "#c0caf5", bg = "#3d59a1" }
+count_copied = { fg = "#16161e", bg = "#9ece6a" }
+count_cut = { fg = "#16161e", bg = "#f7768e" }
+count_selected = { fg = "#16161e", bg = "#7aa2f7" }
 
 # Border
 border_symbol = "│"
 border_style = { fg = "#27a1b9" }
 
-# Mode
+# Tab
+[tabs]
+active = { fg = "#15161e", bg = "#7aa2f7" }
+inactive = { fg = "#7aa2f7", bg = "#3b4261" }
+
 [mode]
-# Normal
 normal_main = { fg = "#15161e", bg = "#7aa2f7", bold = true }
-normal_alt = { fg = "#a9b1d6", bg = "#3b4261" }
+normal_alt = { fg = "#7aa2f7", bg = "#3b4261" }
 
-# Selected
 select_main = { fg = "#15161e", bg = "#bb9af7", bold = true }
-select_alt = { fg = "#a9b1d6", bg = "#3b4261" }
+select_alt = { fg = "#bb9af7", bg = "#3b4261" }
 
-# Unset
 unset_main = { fg = "#15161e", bg = "#9d7cd8", bold = true }
-unset_alt = { fg = "#a9b1d6", bg = "#3b4261" }
+unset_alt = { fg = "#9d7cd8", bg = "#3b4261" }
 
-# Status
 [status]
-# Separator
-separator_open = ""
-separator_close = ""
+overall = { fg = "#c0caf5", bg = "#16161e" }
+sep_left = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+[indicator]
+preview = { underline = false }
 
 # Progress
-progress_label = { fg = "#a9b1d6", bold = true }
-progress_normal = { fg = "#1a1b26" }
-progress_error = { fg = "#f7768e" }
+progress_label = { fg = "#c0caf5", bold = true }
+progress_normal = { fg = "#3d59a1", bg = "#292e42" }
+progress_error = { fg = "#db4b4b", bg = "#292e42" }
 
 # Permissions
 perm_type = { fg = "#7aa2f7" }
@@ -65,6 +61,11 @@ perm_write = { fg = "#f7768e" }
 perm_exec = { fg = "#9ece6a" }
 perm_sep = { fg = "#414868" }
 
+[pick]
+border = { fg = "#27a1b9" }
+active = { fg = "#c0caf5", bg = "#283457" }
+inactive = { fg = "#c0caf5" }
+
 # Input
 [input]
 border = { fg = "#0db9d7" }
@@ -72,31 +73,14 @@ title = { fg = "#0db9d7" }
 value = { fg = "#9d7cd8" }
 selected = { bg = "#283457" }
 
-# Confirm
-[confirm]
-border = { fg = "#0db9d7" }
-title = { fg = "#27a1b9" }
-content = {}
-list = {}
-btn_yes = { bg = "#283457" }
-btn_no = {}
-btn_labels = ["  [Y]es  ", "  (N)o  "]
-
-# Pick
-[pick]
-border = { fg = "#27a1b9" }
-active = { fg = "#c0caf5", bg = "#283457" }
-inactive = { fg = "#c0caf5" }
-
 # Completion
-[completion]
+[cmp]
 border = { fg = "#0db9d7" }
-active = { fg = "#c0caf5", bg = "#283457" }
+active = { fg = "#c0caf5", bg = "#343a55" }
 inactive = { fg = "#c0caf5" }
 
-#Icons
 icon_file = ""
-icon_folder = ""
+icon_folder = ""
 icon_command = ""
 
 # Tasks
@@ -115,12 +99,20 @@ desc = { fg = "#bb9af7" }
 separator = " ➜ "
 separator_style = { fg = "#565f89" }
 
-# Help
-[help]
-on = { fg = "#9ece6a" }
-run = { fg = "#bb9af7" }
-hovered = { bg = "#292e42" }
-footer = { fg = "#c0caf5", bg = "#1a1b26" }
+# Confirm
+[confirm]
+border = { fg = "#0db9d7" }
+title = { fg = "#27a1b9" }
+content = {}
+list = {}
+btn_yes = { bg = "#283457" }
+btn_no = {}
+btn_labels = ["  [Y]es  ", "  (N)o  "]
+
+# Spot
+[spot]
+border = { fg = "#27a1b9" }
+title = { fg = "#27a1b9" }
 
 # Notify
 [notify]
@@ -128,12 +120,20 @@ title_info = { fg = "#0db9d7" }
 title_warn = { fg = "#e0af68" }
 title_error = { fg = "#db4b4b" }
 
-# Icons
 icon_error = ""
 icon_warn = ""
 icon_info = ""
 
+# Help
+[help]
+on = { fg = "#9ece6a" }
+run = { fg = "#bb9af7" }
+desc = { fg = "#7dcfff" }
+hovered = { bg = "#292e42" }
+footer = { fg = "#c0caf5", bg = "#1a1b26" }
+
 [filetype]
+
 rules = [
     # Images
     { mime = "image/*", fg = "#e0af68" },
@@ -157,4 +157,5 @@ rules = [
 
     # Fallback
     { name = "*/", fg = "#7aa2f7" },
+    { name = "*", fg = "#c0caf5" },
 ]
