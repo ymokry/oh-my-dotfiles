@@ -1,5 +1,5 @@
 # Theme
-theme = TokyoNight Night 
+theme = "tokyonight_night"
 
 # Font settings
 font-family = FiraCode Nerd Font Mono
