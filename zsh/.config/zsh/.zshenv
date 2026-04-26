@@ -8,3 +8,7 @@ export PATH="$HOME/.local/bin:$PATH"
 if [[ -f "$ZSH_CONFIG/.secret.zshenv" ]]; then
     source $ZSH_CONFIG/.secret.zshenv
 fi
+
+if [[ -d "$HOME/.local/vcpkg" ]]; then
+    export VCPKG_ROOT="$HOME/.local/vcpkg"
+fi
