@@ -1,0 +1,5 @@
+{
+    "$schema": "https://pi.dev/schemas/settings.schema.json",
+    "lastChangelogVersion": "1.10.0",
+    "theme": "tokyonight"
+}

@@ -43,6 +43,7 @@ base=(
     lazygit
     nvim
     oh-my-posh
+    pi
     tmux
     yazi
     zsh
