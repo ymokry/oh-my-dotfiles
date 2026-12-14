@@ -1,8 +1,3 @@
-# Ubuntu like suggestions for unknown commands
-# ref: https://github.com/Homebrew/homebrew-command-not-found
-tap "homebrew/command-not-found"
-
-# Formulae
 brew "awscli"
 brew "bat"
 brew "eza"
@@ -16,43 +11,48 @@ brew "go"
 brew "imagemagick"
 brew "lazygit"
 brew "luarocks"
+brew "mas"
 brew "neovim"
 brew "oh-my-posh"
+brew "pi-coding-agent"
 brew "reattach-to-user-namespace"
-brew "ripgrep"
 brew "stow"
+brew "superfile"
 brew "tectonic"
 brew "tmux"
 brew "tree-sitter-cli"
-brew "yazi"
 brew "zoxide"
 brew "zsh"
 
-# Fonts
-cask "font-fira-code-nerd-font"
-
-# Casks
 cask "1password"
 cask "adguard"
 cask "cleanmymac"
 cask "cleanshot"
 cask "deepl"
-cask "docker"
+cask "discord"
 cask "figma"
+cask "font-fira-code-nerd-font"
 cask "ghostty"
+cask "handy"
 cask "karabiner-elements"
+cask "macs-fan-control"
+cask "microsoft-auto-update"
 cask "microsoft-teams"
 cask "pixelsnap"
 cask "proton-drive"
 cask "proton-mail"
+cask "proton-pass"
 cask "protonvpn"
+cask "session-manager-plugin"
 cask "spotify"
 cask "telegram"
 cask "topnotch"
-cask "zen-browser"
+cask "windows-app"
+cask "zen"
+cask "zoom"
 
-# App store
-brew "mas"
 mas "1Password for Safari", id: 1569813296
 mas "Magnet", id: 441258766
+mas "Proton Pass for Safari", id: 6502835663
+mas "WhatsApp", id: 310633997
 mas "WireGuard", id: 1451685025
