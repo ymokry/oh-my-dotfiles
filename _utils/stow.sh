@@ -1,7 +1,7 @@
-source $OMD/_utils/shared.sh
+source "$OMD/_utils/shared.sh"
 
 link_config() {
-    if ! command -v stow > /dev/null 2>&1; then
+    if ! command -v stow >/dev/null 2>&1; then
         err "'stow' is not installed or not in \$PATH"
     fi
 
@@ -13,5 +13,5 @@ link_config() {
     fi
 
     # -v: Verbose, -R: Restow, -t: Target
-    stow -v -R -t $user $target
+    stow -v -R -t "$user" "$target"
 }

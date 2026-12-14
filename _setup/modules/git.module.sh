@@ -4,7 +4,7 @@ if [ ! -d "$OMD/.git" ]; then
     say "Initializing git for dotfiles repository"
 
     if [ "$(pwd)" != "$OMD" ]; then
-        cd $OMD
+        cd "$OMD" || exit
     fi
 
     git init

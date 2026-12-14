@@ -21,7 +21,8 @@ keep_sudo_active() {
 }
 
 get_host() {
-    local os=$(uname)
+    local os
+    os=$(uname)
 
     case "$os" in
     Darwin) echo "mac" ;;
@@ -31,7 +32,8 @@ get_host() {
 }
 
 get_package_manager() {
-    local host=$(get_host)
+    local host
+    host=$(get_host)
 
     case "$host" in
     mac) echo "brew" ;;
@@ -41,7 +43,8 @@ get_package_manager() {
 }
 
 get_host_name() {
-    local host=$(get_host)
+    local host
+    host=$(get_host)
 
     case "$host" in
     mac) echo "Machine" ;;

@@ -4,13 +4,13 @@ _setup() {
     say "Setting up fresh RPi installation"
 
     # Check $HOME directories
-    source $SETUP_MODULES/home.module.sh
+    source "$SETUP_MODULES/home.module.sh"
     # Initializing git for dotfiles repository
-    source $SETUP_MODULES/git.module.sh
+    source "$SETUP_MODULES/git.module.sh"
     # Install 'rust'
-    source $SETUP_MODULES/rust.module.sh
+    source "$SETUP_MODULES/rust.module.sh"
     # Install 'bun'
-    source $SETUP_MODULES/bun.module.sh
+    source "$SETUP_MODULES/bun.module.sh"
 
     say "RPi setup is finished"
 }

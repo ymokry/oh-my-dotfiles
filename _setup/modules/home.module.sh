@@ -5,10 +5,10 @@ home_dirs=(
     .ssh
 )
 
-for home_dir_item in ${home_dirs[@]}; do
-    local home_dir_path="$HOME/$home_dir_item"
+for home_dir_item in "${home_dirs[@]}"; do
+    home_dir_path="$HOME/$home_dir_item"
 
     if [ ! -d "$home_dir_path" ]; then
-        mkdir -p $home_dir_path
+        mkdir -p "$home_dir_path"
     fi
 done

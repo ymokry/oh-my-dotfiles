@@ -7,13 +7,13 @@ OMD="${XDG_CONFIG_HOME:-$HOME/.config}/oh-my-dotfiles"
 OMD_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-dotfiles"
 
 # Include shared helpers
-source $OMD/_utils/shared.sh
-source $OMD/_utils/setup.sh
-source $OMD/_utils/stow.sh
+source "$OMD/_utils/shared.sh"
+source "$OMD/_utils/setup.sh"
+source "$OMD/_utils/stow.sh"
 
 # Check cache directory
 if [ ! -d "$OMD_CACHE" ]; then
-    mkdir -p $OMD_CACHE
+    mkdir -p "$OMD_CACHE"
 fi
 
 # Run setup on fresh installation
@@ -24,7 +24,7 @@ if check_setup_flag; then
     OMD_SETUP_SCRIPT="$OMD/_setup/$(get_host).sh"
 
     if [ -f "$OMD_SETUP_SCRIPT" ]; then
-        source $OMD_SETUP_SCRIPT
+        source "$OMD_SETUP_SCRIPT"
     fi
 
     create_setup_flag
@@ -64,18 +64,18 @@ gui=(
 
 say "Linking configs for '$USER'"
 
-for base_item in ${base[@]}; do
-    link_config $HOME $base_item
+for base_item in "${base[@]}"; do
+    link_config "$HOME" "$base_item"
 done
 
 if ! is_root_user; then
-    for uset_item in ${user[@]}; do
-        link_config $HOME $uset_item
+    for uset_item in "${user[@]}"; do
+        link_config "$HOME" "$uset_item"
     done
 
     if is_gui_env; then
-        for gui_item in ${gui[@]}; do
-            link_config $HOME $gui_item
+        for gui_item in "${gui[@]}"; do
+            link_config "$HOME" "$gui_item"
         done
     fi
 fi
