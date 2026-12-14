@@ -46,7 +46,6 @@ base=(
     pi
     superfile
     tmux
-    yazi
     zsh
 )
 
