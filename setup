@@ -44,6 +44,7 @@ base=(
     nvim
     oh-my-posh
     pi
+    superfile
     tmux
     yazi
     zsh
