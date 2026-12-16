@@ -15,10 +15,10 @@ _setup() {
     source "$SETUP_MODULES/rust.module.sh"
     # Install 'bun'
     source "$SETUP_MODULES/bun.module.sh"
-    # Sync and install 'brew' dependencies
-    source "$SETUP_MODULES/brew-packages.module.sh"
     # Configure OS defaults
     source "$SETUP_MODULES/defaults.module.sh"
+    # Sync and install 'brew' dependencies
+    source "$SETUP_MODULES/brew-packages.module.sh"
 
     say "MacOS setup is finished"
 }
