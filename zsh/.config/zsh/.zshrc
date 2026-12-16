@@ -27,6 +27,9 @@ source "$ZSH_CONFIG/modules/history.module.zsh"
 source "$ZSH_CONFIG/keybindings.zsh"
 source "$ZSH_CONFIG/aliases.zsh"
 
+# Enable VIM mode
+source "$ZSH_CONFIG/modules/vim.module.zsh"
+
 # Always keep the last
 # in the sync load sequence
 source "$ZSH_CONFIG/modules/oh-my-posh.module.zsh"

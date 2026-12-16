@@ -1,0 +1,66 @@
+$schema: https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
+
+version: 3
+
+upgrade:
+    auto: false
+    interval: 168h
+
+palette:
+    foreground: "#C0CAF5"
+    blue: "#7AA2F7"
+    cyan: "#27A1B9"
+    green: "#9ECE6A"
+    magenta: "#BB9AF7"
+    orange: "#FF9E64"
+    red: "#F7768E"
+
+blocks:
+    - type: prompt
+      alignment: left
+      segments:
+          - style: plain
+            background: transparent
+            foreground: p:cyan
+            type: text
+            template: "❱ "
+    - type: rprompt
+      overflow: hide
+      segments:
+          - style: plain
+            background: transparent
+            type: text
+            foreground_templates:
+                - '{{if eq .Env.OMP_VI_MODE "I" }}p:green{{else if eq .Env.OMP_VI_MODE
+                  "N" }}p:blue{{else if eq .Env.OMP_VI_MODE
+                  "R" }}p:red{{else}}p:magenta{{end}}'
+            template: "[ {{ .Env.OMP_VI_MODE }} ]"
+          - style: plain
+            background: transparent
+            foreground: p:foreground
+            type: path
+            template: "[  {{ .Path }} ]"
+            options:
+                style: agnoster_short
+                max_depth: 2
+          - style: plain
+            background: transparent
+            foreground: p:cyan
+            type: git
+            template: "[ {{ .HEAD }} ]"
+            option:
+                branch_icon: " "
+          - style: plain
+            background: transparent
+            foreground_templates:
+                - "{{if eq .Code 0}}p:green{{else if ge .Code
+                  128}}p:orange{{else}}p:red{{end}}"
+            type: executiontime
+            template: "{{if gt .Ms 0}}[  {{ .FormattedMs }} ]{{end}}"
+            options:
+                always_enabled: true
+
+secondary_prompt:
+    foreground: p:cyan
+    background: transparent
+    template: "❱❱ "
