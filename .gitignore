@@ -8,5 +8,9 @@ tmux/.config/tmux/plugins/
 # Managed by 'ya'
 yazi/.config/yazi/plugins/
 
+# SSH
 ssh/.ssh
 
+# PI
+pi/.config/pi/sessions
+pi/.config/pi/models-store.json

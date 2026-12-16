@@ -1,5 +1,7 @@
 {
-    "$schema": "https://pi.dev/schemas/settings.schema.json",
-    "lastChangelogVersion": "1.10.0",
-    "theme": "tokyonight"
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "lastChangelogVersion": "1.10.0",
+  "theme": "tokyonight",
+  "defaultProvider": "opencode-go",
+  "defaultModel": "deepseek-v4.1-flash"
 }
