@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 
 # Reload config
 bind R source-file ~/.config/tmux/tmux.conf
