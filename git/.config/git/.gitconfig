@@ -12,6 +12,9 @@
 [pull]
     rebase = true
 
+[rerere]
+    enabled = true
+
 [include]
     path = ~/.config/git/github.gitconfig
     path = ~/.config/git/pager.gitconfig
