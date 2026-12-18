@@ -41,7 +41,6 @@ zsh-defer source "$ZSH_CONFIG/modules/completions.module.zsh"
 # As per docs 'fzf' should be loaded
 # after completions and before styling
 zsh-defer source "$ZSH_CONFIG/modules/fzf.module.zsh"
-zsh-defer source "$ZSH_CONFIG/plugins/fzf-tab/fzf-tab.plugin.zsh"
 
 # Shell integrations and initializations,
 # there's no particular order

@@ -70,6 +70,8 @@ function _init_fzf() {
         }
 
         eval "$(fzf --zsh)"
+
+        source "$ZSH_CONFIG/plugins/fzf-tab/fzf-tab.plugin.zsh"
     fi
     unfunction _init_fzf
 }
