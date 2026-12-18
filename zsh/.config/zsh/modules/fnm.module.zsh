@@ -14,6 +14,24 @@ function _init_fnm() {
 
             fnm install $default_node_version
         fi
+
+        # --- Yarn (Classic v1 + Berry v2+) ---
+        local YARN_HOME="$HOME/.local/share/yarn"
+
+        # Classic: global packages dir. Berry: globalFolder (metadata, plugins, etc.)
+        export YARN_GLOBAL_FOLDER="$YARN_HOME"
+        # Classic only: global executables go to $YARN_PREFIX/bin
+        export YARN_PREFIX="$YARN_HOME"
+
+        # Both: downloaded package cache
+        export YARN_CACHE_FOLDER="$HOME/.cache/yarn"
+
+        # Berry only: make it respect YARN_CACHE_FOLDER instead of a cache under globalFolder
+        export YARN_ENABLE_GLOBAL_CACHE="false"
+        export YARN_ENABLE_MIRROR="false"
+
+        # Yarn itself and globally installed executables
+        export PATH="$YARN_HOME/yarn/bin:$PATH"
     fi
     unfunction _init_fnm
 }
