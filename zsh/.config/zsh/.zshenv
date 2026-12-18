@@ -9,6 +9,8 @@ if [[ -f "$ZSH_CONFIG/.secret.zshenv" ]]; then
     source $ZSH_CONFIG/.secret.zshenv
 fi
 
-if [[ -d "$HOME/.local/vcpkg" ]]; then
-    export VCPKG_ROOT="$HOME/.local/vcpkg"
+# Open-source C/C++ package manager
+# docs: https://github.com/microsoft/vcpkg
+if [[ -d "$HOME/.local/share/vcpkg" ]]; then
+    export VCPKG_ROOT="$HOME/.local/share/vcpkg"
 fi

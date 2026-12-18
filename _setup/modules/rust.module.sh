@@ -3,7 +3,7 @@
 if ! command -v rustup &>/dev/null; then
     say "Installing rust"
 
-    OMD_RUST_HOME="$HOME/.local/rust"
+    OMD_RUST_HOME="$HOME/.local/share/rust"
 
     export CARGO_HOME="$OMD_RUST_HOME/cargo"
     export RUSTUP_HOME="$OMD_RUST_HOME/rustup"

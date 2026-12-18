@@ -1,5 +1,5 @@
 function _init_rust {
-    local rust_path="$HOME/.local/rust"
+    local rust_path="$HOME/.local/share/rust"
 
     export CARGO_HOME="$rust_path/cargo"
     export RUSTUP_HOME="$rust_path/rustup"

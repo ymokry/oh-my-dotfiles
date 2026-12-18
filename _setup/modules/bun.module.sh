@@ -3,7 +3,7 @@
 if ! command -v bun &>/dev/null; then
     say "Installing bun"
 
-    export BUN_INSTALL="$HOME/.local/bun"
+    export BUN_INSTALL="$HOME/.local/share/bun"
 
     curl -fsSL https://bun.sh/install | bash
 

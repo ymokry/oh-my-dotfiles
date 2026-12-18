@@ -1,5 +1,5 @@
 function _init_bun() {
-    export BUN_INSTALL="$HOME/.local/bun"
+    export BUN_INSTALL="$HOME/.local/share/bun"
     export PATH="$BUN_INSTALL/bin:$PATH"
 
     if command -v bun &>/dev/null; then
