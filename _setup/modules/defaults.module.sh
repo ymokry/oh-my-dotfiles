@@ -20,12 +20,6 @@ defaults write com.apple.dock "minimize-to-application" -bool "true"
 ## Restart dock to apply changes
 killall Dock
 
-# Safari
-## Show full URL
-defaults write com.apple.Safari "ShowFullURLInSmartSearchField" -bool "true"
-## Restart safari to apply changes
-killall Safari
-
 # Finder
 ## Show extensions
 defaults write NSGlobalDomain "AppleShowAllExtensions" -bool "true"
