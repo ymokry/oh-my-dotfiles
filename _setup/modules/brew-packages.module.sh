@@ -7,6 +7,13 @@ fi
 
 say "Installing 'brew' packages"
 
-brew bundle --quiet --file "$OMD/brew/.config/brew/Brewfile"
+BREW_FILE="$OMD/brew/.config/brew/Brewfile"
+
+# Set pre-installation ENVs
+if grep -q 'docker' "$BREW_FILE"; then
+    export DOCKER_CONFIG="$HOME/.local/share/docker"
+fi
+
+brew bundle --quiet --file "$BREW_FILE"
 
 say "Brew packages installation is finished"
