@@ -6,7 +6,7 @@ say "Configuring macOS"
 
 # Dock
 ## Set dock position
-defaults write com.apple.dock "orientation" -string "left"
+defaults write com.apple.dock "orientation" -string "right"
 ## Set dock icon size
 defaults write com.apple.dock "tilesize" -int "36"
 ## Set dock auto hide
