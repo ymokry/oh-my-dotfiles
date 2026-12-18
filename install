@@ -13,5 +13,11 @@ if [ ! -d "$OMD_INSTALLATION" ]; then
     rm $OMD_REPOSITORY_ARCHIVE
 fi
 
+echo "#####################################
+#                                   #
+#   Installing oh-my-dotfiles ...   #
+#                                   #
+#####################################"
+
 # Start setup process
 source "$OMD_INSTALLATION/setup"
