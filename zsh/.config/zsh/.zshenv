@@ -12,5 +12,6 @@ fi
 # Open-source C/C++ package manager
 # docs: https://github.com/microsoft/vcpkg
 if [[ -d "$HOME/.local/share/vcpkg" ]]; then
+    export VCPKG_DISABLE_METRICS=1
     export VCPKG_ROOT="$HOME/.local/share/vcpkg"
 fi
