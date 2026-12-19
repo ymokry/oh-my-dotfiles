@@ -15,16 +15,16 @@ set -g message-style "bg=#{@th_hl},fg=#{@th_fg}"
 set -g message-command-style "bg=#{@th_hl},fg=#{@th_fg}"
 
 # Status bar configuration
-set -g status "on"                                           # Enables the status bar
-set -g status-position "top"                                 # Moves status bar to the top
-set -g status-justify "left"                                 # Aligns window list to the left
-set -g status-style "bg=#{@th_bg},fg=#{@th_fg}"              # Default status bar colors
-set -g status-left "#[default][  #S ] "                     # Left section format
-set -g status-left-length "100"                              # Max length for left section
-set -g status-left-style "none,fg=#{@th_ca}"                 # Styles for left section
-set -g status-right " #{prefix_highlight}#[default][  #h ]" # Right section format
-set -g status-right-length "100"                             # Max length for right section
-set -g status-right-style "none,fg=#{@th_ca}"                # Styles for right section
+set -g status "on"                                                             # Enables the status bar
+set -g status-position "top"                                                   # Moves status bar to the top
+set -g status-justify "left"                                                   # Aligns window list to the left
+set -g status-style "bg=#{@th_bg},fg=#{@th_fg}"                                # Default status bar colors
+set -g status-left "[  #S ] "                                                 # Left section format
+set -g status-left-length "100"                                                # Max length for left section
+set -g status-left-style "none,fg=#{@th_ca}"                                   # Styles for left section
+set -g status-right " #{prefix_highlight}#[fg=#{@th_ca},bg=#{@th_bg}][  #h ]" # Right section format
+set -g status-right-length "100"                                               # Max length for right section
+set -g status-right-style "none,fg=#{@th_ca}"                                  # Styles for right section
 
 # Window bar styling
 setw -g window-status-style "none,fg=#{@th_fg}"         # Default window style
