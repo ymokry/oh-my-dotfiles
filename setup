@@ -20,7 +20,7 @@ fi
 cd "$OMD"
 
 # Run setup on fresh installation
-if check_setup_flag; then
+if ! setup_done; then
     # Request and keep the administrator password active.
     keep_sudo_active
 
@@ -30,7 +30,7 @@ if check_setup_flag; then
         source "$OMD_SETUP_SCRIPT"
     fi
 
-    create_setup_flag
+    mark_setup_done
 fi
 
 # Make sure all submodules

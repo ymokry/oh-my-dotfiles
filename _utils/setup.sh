@@ -2,14 +2,15 @@ source "$OMD/_utils/shared.sh"
 
 OMD_SETUP_FLAG="$OMD_CACHE/.setup_history"
 
-create_setup_flag() {
-    echo "$(get_host) $(timestamp)" >"$OMD_SETUP_FLAG"
+mark_setup_done() {
+    printf '%s %s\n' "$(get_host)" "$(timestamp)" >"$OMD_SETUP_FLAG"
 }
 
-check_setup_flag() {
-    if [ -f "$OMD_SETUP_FLAG" ]; then
-        return 1
-    else
-        return 0
-    fi
+setup_done() {
+    [[ -f "$OMD_SETUP_FLAG" ]] || return 1
+
+    local recorded
+    read -r recorded _ <"$OMD_SETUP_FLAG" || return 1
+
+    [[ "$recorded" == "$(get_host)" ]]
 }
