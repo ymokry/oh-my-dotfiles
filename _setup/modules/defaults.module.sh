@@ -18,7 +18,7 @@ defaults write com.apple.dock "mineffect" -string "scale"
 ## Minimize to app icon
 defaults write com.apple.dock "minimize-to-application" -bool "true"
 ## Restart dock to apply changes
-killall Dock
+killall Dock 2>/dev/null || true
 
 # Finder
 ## Show extensions
@@ -57,7 +57,7 @@ defaults write com.apple.finder "FXDefaultSearchScope" -string "SCcf"
 defaults write com.apple.desktopservices "DSDontWriteNetworkStores" -bool "true"
 defaults write com.apple.desktopservices "DSDontWriteUSBStores" -bool "true"
 ## Restart finder to apply changes
-killall Finder
+killall Finder 2>/dev/null || true
 
 # Keyboard
 ## Do Nothing on Fn button press
@@ -90,7 +90,7 @@ defaults write com.apple.controlcenter "BatteryShowPercentage" -bool "true"
 defaults write NSGlobalDomain "NSAutomaticQuoteSubstitutionEnabled" -bool "false"
 defaults write NSGlobalDomain "NSAutomaticDashSubstitutionEnabled" -bool "false"
 ## Restart control center to apply changes
-killall ControlCenter
+killall ControlCenter 2>/dev/null || true
 
 # Misc
 ## Disable Apple intelligence
