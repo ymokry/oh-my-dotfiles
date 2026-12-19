@@ -8,12 +8,8 @@ function _init_fnm() {
             eval "$(fnm completions --shell zsh)"
         fi
 
-        # Check `node` installation
-        if ! command -v node; then
-            local default_node_version=22
-
-            fnm install $default_node_version
-        fi
+        # Node.js is installed via setup, not during shell startup:
+        #   fnm install --lts && fnm default lts-latest
     fi
     unfunction _init_fnm
 }
