@@ -12,12 +12,14 @@ err() {
 }
 
 keep_sudo_active() {
-    sudo -v
-    while true; do
-        sudo -n true
+    sudo -v || err "sudo privileges are required"
+
+    # Refresh the sudo timestamp in the background for as long as possible.
+    # The loop ends quietly once sudo can no longer be refreshed.
+    while sudo -n true 2>/dev/null; do
         sleep 60
-        kill -0 "$$" || exit
-    done 2>/dev/null &
+        kill -0 "$$" 2>/dev/null || exit 0
+    done &
 }
 
 get_host() {
