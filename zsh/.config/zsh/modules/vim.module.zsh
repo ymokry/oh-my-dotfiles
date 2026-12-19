@@ -36,9 +36,6 @@ function _init_vim {
             $ZVM_MODE_VISUAL_LINE)
                 set_omp_vi_mode V-L
                 ;;
-            $ZVM_MODE_VISUAL_BLOCK)
-                set_omp_vi_mode V-B
-                ;;
             $ZVM_MODE_REPLACE)
                 set_omp_vi_mode R
                 ;;
