@@ -1,7 +1,8 @@
+# CLI aliases
 alias c="clear"
 alias f="spf"
 alias g="lazygit"
-alias ls="eza --color=always"
+alias ls="eza --color=auto"
 alias v="nvim"
 alias vim="nvim"
 
