@@ -2,19 +2,20 @@
 # Install brew packages
 
 # Make sure 'brew' command is available
-if ! command -v brew &>/dev/null; then
+if ! command -v brew >/dev/null 2>&1; then
     eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
 say "Installing 'brew' packages"
 
-BREW_FILE="$OMD/brew/.config/brew/Brewfile"
+brew_file="$OMD/brew/.config/brew/Brewfile"
+[[ -f "$brew_file" ]] || err "Brewfile not found: '$brew_file'"
 
 # Set pre-installation ENVs
-if grep -q 'docker' "$BREW_FILE"; then
+if grep -q 'docker' "$brew_file"; then
     export DOCKER_CONFIG="$HOME/.local/share/docker"
 fi
 
-brew bundle --quiet --file "$BREW_FILE"
+brew bundle install --quiet --file="$brew_file"
 
 say "Brew packages installation is finished"
