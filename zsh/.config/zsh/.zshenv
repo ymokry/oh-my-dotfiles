@@ -1,6 +1,8 @@
 # Global path references
-export XDG_CONFIG_HOME="$HOME/.config"
-export XDG_CACHE_HOME="$HOME/.cache"
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 
 # Disable macOS zsh session saving; must be set before /etc/zshrc
 export SHELL_SESSIONS_DISABLE=1
@@ -32,7 +34,7 @@ fi
 
 # Open-source C/C++ package manager
 # docs: https://github.com/microsoft/vcpkg
-if [[ -d "$HOME/.local/share/vcpkg" ]]; then
+if [[ -d "$XDG_DATA_HOME/vcpkg" ]]; then
     export VCPKG_DISABLE_METRICS=1
-    export VCPKG_ROOT="$HOME/.local/share/vcpkg"
+    export VCPKG_ROOT="$XDG_DATA_HOME/vcpkg"
 fi
