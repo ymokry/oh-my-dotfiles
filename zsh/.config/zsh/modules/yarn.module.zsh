@@ -14,8 +14,5 @@
     export YARN_ENABLE_MIRROR="false"
 
     # Globally installed executables
-    if [[ -d "$YARN_PREFIX/bin" ]]; then
-        export PATH="$YARN_PREFIX/bin:$PATH"
-    fi
-
+    path_prepend "$YARN_PREFIX/bin"
 }

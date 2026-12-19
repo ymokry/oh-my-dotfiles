@@ -7,5 +7,5 @@
     if [[ -f "$CARGO_HOME/env" && -r "$CARGO_HOME/env" ]]; then
         source "$CARGO_HOME/env"
     fi
-
+    path_prepend "$CARGO_HOME/bin"
 }

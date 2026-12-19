@@ -18,8 +18,14 @@ ZSH_MODULES_DIR="$ZSH_CONFIG/modules"
 # Keep PATH free of duplicate entries across shells and modules
 typeset -U PATH
 
+path_prepend() {
+    local dir="$1"
+    [[ -n "$dir" && -d "$dir" ]] || return 0
+    export PATH="$dir:$PATH"
+}
+
 # List local executables
-export PATH="$HOME/.local/bin:$PATH"
+path_prepend "$HOME/.local/bin"
 
 if [[ -f "$ZSH_CONFIG/.secret.zshenv" ]]; then
     zmodload zsh/stat
@@ -56,9 +62,7 @@ source "$ZSH_MODULES_DIR/pi.module.zsh"
 
 # Bun install home (completion setup stays lazy in .zshrc)
 export BUN_INSTALL="${XDG_DATA_HOME:-$HOME/.local/share}/bun"
-if [[ -d "$BUN_INSTALL/bin" ]]; then
-    export PATH="$BUN_INSTALL/bin:$PATH"
-fi
+path_prepend "$BUN_INSTALL/bin"
 
 # Docker config home (completion setup stays lazy in .zshrc)
 export DOCKER_CONFIG="${DOCKER_CONFIG:-${XDG_DATA_HOME:-$HOME/.local/share}/docker}"
