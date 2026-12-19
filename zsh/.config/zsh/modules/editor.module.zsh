@@ -1,12 +1,11 @@
 function _init_editor {
     # Set Neovim as a default editor
-    export EDITOR="$(which nvim)"
-    export VISUAL="$EDITOR"
-
-    # Force emacs bindings for tmux
-    if [[ -n $TMUX ]]; then
-        bindkey -e
+    if (( $+commands[nvim] )); then
+        export EDITOR="$commands[nvim]"
+    else
+        export EDITOR="vi"
     fi
+    export VISUAL="$EDITOR"
 
     unfunction _init_editor
 }
