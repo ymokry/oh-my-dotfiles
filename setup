@@ -59,6 +59,7 @@ gui=(
     assets
     brew
     ghostty
+    hex
     karabiner
     ssh
 )
