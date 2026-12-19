@@ -15,3 +15,14 @@ setup_done() {
 
     [[ "$recorded" == "$(get_host)" ]]
 }
+
+run_setup_module() {
+    local name="$1"
+    local file="$OMD/_setup/modules/$name.module.sh"
+
+    [[ -f "$file" ]] || err "unknown setup module: '$name'"
+
+    say "Module: $name"
+    # shellcheck disable=SC1090
+    source "$file"
+}

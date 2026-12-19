@@ -1,19 +1,9 @@
-_setup() {
-    SETUP_MODULES="$OMD/_setup/modules"
+# shellcheck shell=bash
 
-    say "Setting up fresh Linux installation"
+say "Setting up fresh Linux installation"
 
-    # Check $HOME directories
-    source "$SETUP_MODULES/home.module.sh"
-    # Initializing git for dotfiles repository
-    source "$SETUP_MODULES/git.module.sh"
-    # Install 'rust'
-    source "$SETUP_MODULES/rust.module.sh"
-    # Install 'bun'
-    source "$SETUP_MODULES/bun.module.sh"
+for module in home git rust bun; do
+    run_setup_module "$module"
+done
 
-    say "Linux setup is finished"
-}
-
-_setup
-unset -f _setup
+say "Linux setup is finished"
