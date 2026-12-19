@@ -2,6 +2,7 @@
 
 # Exit on any error
 set -Eeuo pipefail
+IFS=$'\n\t'
 
 OMD="${XDG_CONFIG_HOME:-$HOME/.config}/oh-my-dotfiles"
 OMD_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-dotfiles"
@@ -13,6 +14,8 @@ source "$OMD/_utils/shared.sh"
 source "$OMD/_utils/setup.sh"
 # shellcheck source=_utils/stow.sh
 source "$OMD/_utils/stow.sh"
+
+trap 'err "setup failed at line $LINENO"' ERR
 
 # Check cache directory
 mkdir -p "$OMD_CACHE"

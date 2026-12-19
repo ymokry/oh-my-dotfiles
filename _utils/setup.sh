@@ -11,7 +11,8 @@ setup_done() {
     [[ -f "$OMD_SETUP_FLAG" ]] || return 1
 
     local recorded
-    read -r recorded _ <"$OMD_SETUP_FLAG" || return 1
+    # IFS is scoped: the entrypoint sets IFS to newline/tab
+    IFS=' ' read -r recorded _ <"$OMD_SETUP_FLAG" || return 1
 
     [[ "$recorded" == "$(get_host)" ]]
 }
