@@ -19,5 +19,6 @@ echo "#####################################
 #                                   #
 #####################################"
 
-# Start setup process
-source "$OMD_INSTALLATION/setup"
+# Start setup process (executed with bash, not sourced: 'setup' is a bash script
+# while this POSIX sh installer may run under dash)
+exec bash "$OMD_INSTALLATION/setup" "$@"
