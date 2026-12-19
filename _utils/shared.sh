@@ -23,13 +23,10 @@ keep_sudo_active() {
 }
 
 get_host() {
-    local os
-    os=$(uname)
-
-    case "$os" in
-    Darwin) echo "mac" ;;
-    Linux) echo "rpi" ;;
-    *) err "Unknown host detected" ;;
+    case "$(uname -s)" in
+    Darwin) printf 'mac\n' ;;
+    Linux) printf 'linux\n' ;;
+    *) err "unsupported host: $(uname -s)" ;;
     esac
 }
 
@@ -39,7 +36,7 @@ get_package_manager() {
 
     case "$host" in
     mac) echo "brew" ;;
-    rpi) echo "apt" ;;
+    linux) echo "apt" ;;
     *) err "Unknown host detected" ;;
     esac
 }
@@ -50,7 +47,7 @@ get_host_name() {
 
     case "$host" in
     mac) echo "Machine" ;;
-    rpi) echo "Satellite" ;;
+    linux) echo "Satellite" ;;
     *) err "Unknown host detected" ;;
     esac
 }

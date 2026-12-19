@@ -1,7 +1,7 @@
 _setup() {
     SETUP_MODULES="$OMD/_setup/modules"
 
-    say "Setting up fresh RPi installation"
+    say "Setting up fresh Linux installation"
 
     # Check $HOME directories
     source "$SETUP_MODULES/home.module.sh"
@@ -12,7 +12,7 @@ _setup() {
     # Install 'bun'
     source "$SETUP_MODULES/bun.module.sh"
 
-    say "RPi setup is finished"
+    say "Linux setup is finished"
 }
 
 _setup
