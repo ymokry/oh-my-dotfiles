@@ -4,6 +4,7 @@ function _init_bat {
 
         # Check if custom config exists
         if [ ! -f "$config" ]; then
+            unfunction _init_bat
             return
         fi
 
@@ -11,6 +12,7 @@ function _init_bat {
 
         # Check if custom config exists
         if [ -z "$theme_name" ]; then
+            unfunction _init_bat
             return
         fi
 
