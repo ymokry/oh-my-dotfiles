@@ -7,7 +7,11 @@ function _init_vim {
             OMP_VI_MODE="$1"
 
             # Repaint only when running inside a ZLE widget (not during plugin init)
-            [[ -n $WIDGET ]] && zle omp_repaint_prompt
+            # and only when oh-my-posh actually registered its repaint widget
+            # (it is skipped in Apple Terminal and may be absent if OMP is missing)
+            if [[ -n $WIDGET ]] && (( $+widgets[omp_repaint_prompt] )); then
+                zle omp_repaint_prompt
+            fi
         }
 
         function zvm_config() {
