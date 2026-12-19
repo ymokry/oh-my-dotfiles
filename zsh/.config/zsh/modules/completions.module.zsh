@@ -21,8 +21,10 @@ function _init_completions {
     # To make 'fzf-tab' follow $FZF_DEFAULT_OPTS
     zstyle ':fzf-tab:*' use-fzf-default-opts yes
 
-    # Load completions
-    autoload -Uz compinit && compinit -d "$XDG_CACHE_HOME/zsh/.zcompdump"
+    # Load completions (deferred via zsh-defer; docker module runs before this,
+    # fzf/fzf-tab modules run after compinit)
+    local zcompdump="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/.zcompdump"
+    autoload -Uz compinit && compinit -d "$zcompdump"
 
     unfunction _init_completions
 }
