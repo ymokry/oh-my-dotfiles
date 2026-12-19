@@ -4,8 +4,8 @@ function _init_rust {
     export CARGO_HOME="$rust_path/cargo"
     export RUSTUP_HOME="$rust_path/rustup"
 
-    if [ -d "$CARGO_HOME" ]; then
-        source $CARGO_HOME/env
+    if [[ -f "$CARGO_HOME/env" && -r "$CARGO_HOME/env" ]]; then
+        source "$CARGO_HOME/env"
     fi
 
     unfunction _init_rust
