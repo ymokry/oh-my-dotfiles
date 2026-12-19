@@ -31,7 +31,6 @@ setw -g window-status-style "none,fg=#{@th_fg}"         # Default window style
 setw -g window-status-format "[#I] #W"                  # Default window format
 setw -g window-status-current-style "bold,fg=#{@th_og}" # Current window style
 setw -g window-status-current-format "[#I] #W"          # Current window format
-setw -g window-status-activity-style none               # Clears style for windows with activity
 setw -g window-status-bell-style none                   # Clears style for windows with bell
 setw -g window-status-last-style none                   # Clears style for the last active window
 
