@@ -1,23 +1,41 @@
 #!/usr/bin/env sh
+set -eu
 
 OMD_REPOSITORY="oh-my-dotfiles"
 OMD_REPOSITORY_BRANCH="main"
-OMD_REPOSITORY_ARCHIVE="/tmp/dotfiles.zip"
-OMD_INSTALLATION="${XDG_CONFIG_HOME:-$HOME/.config}/$OMD_REPOSITORY"
+OMD_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+OMD_INSTALLATION="$OMD_CONFIG_HOME/$OMD_REPOSITORY"
+
+timestamp() { date '+%Y-%m-%d %H:%M:%S'; }
+say() { printf '[%s] %s\n' "$(timestamp)" "$*"; }
+err() {
+    printf '[%s] error: %s\n' "$(timestamp)" "$*" >&2; exit 1
+}
+
+for dependency in curl unzip bash; do
+    command -v "$dependency" >/dev/null 2>&1 || err "'$dependency' is required but not installed"
+done
 
 # Check installation directory
 if [ ! -d "$OMD_INSTALLATION" ]; then
-    curl -sSf -L "https://github.com/ymokry/$OMD_REPOSITORY/archive/$OMD_REPOSITORY_BRANCH.zip" -o $OMD_REPOSITORY_ARCHIVE
-    unzip -qq $OMD_REPOSITORY_ARCHIVE -d "${XDG_CONFIG_HOME:-$HOME/.config}"
-    mv "$OMD_INSTALLATION-$OMD_REPOSITORY_BRANCH" "$OMD_INSTALLATION"
-    rm $OMD_REPOSITORY_ARCHIVE
-fi
+    say "Downloading $OMD_REPOSITORY ($OMD_REPOSITORY_BRANCH)"
 
-echo "#####################################
-#                                   #
-#   Installing oh-my-dotfiles ...   #
-#                                   #
-#####################################"
+    archive=$(mktemp "${TMPDIR:-/tmp}/oh-my-dotfiles.XXXXXX.zip")
+    trap 'rm -f "$archive"' 0
+
+    curl -fsSL "https://github.com/ymokry/$OMD_REPOSITORY/archive/$OMD_REPOSITORY_BRANCH.zip" \
+        -o "$archive" || err "failed to download repository archive"
+
+    mkdir -p "$OMD_CONFIG_HOME"
+    unzip -qq -o "$archive" -d "$OMD_CONFIG_HOME" || err "failed to extract archive"
+    mv "$OMD_CONFIG_HOME/$OMD_REPOSITORY-$OMD_REPOSITORY_BRANCH" "$OMD_INSTALLATION" ||
+        err "failed to move extracted archive to '$OMD_INSTALLATION'"
+
+    rm -f "$archive"
+    trap - 0
+
+    say "Installed to $OMD_INSTALLATION"
+fi
 
 # Start setup process (executed with bash, not sourced: 'setup' is a bash script
 # while this POSIX sh installer may run under dash)
