@@ -1,5 +1,7 @@
 function _init_vim {
-    if [ -d "$ZSH_CONFIG/plugins/zsh-vi-mode" ]; then
+    local plugin="$ZSH_CONFIG/plugins/zsh-vi-mode/zsh-vi-mode.plugin.zsh"
+
+    if [[ -r "$plugin" ]]; then
         # Set initial Oh My Posh Vi mode to INSERT
         export OMP_VI_MODE="I"
 
@@ -46,7 +48,9 @@ function _init_vim {
             esac
         }
 
-        source "$ZSH_CONFIG/plugins/zsh-vi-mode/zsh-vi-mode.plugin.zsh"
+        source "$plugin"
+    else
+        print -u2 "zsh: required plugin not found or unreadable: $plugin"
     fi
 
     unfunction _init_vim

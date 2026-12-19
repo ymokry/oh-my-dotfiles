@@ -71,7 +71,12 @@ function _init_fzf() {
 
         eval "$(fzf --zsh)"
 
-        source "$ZSH_CONFIG/plugins/fzf-tab/fzf-tab.plugin.zsh"
+        local fzf_tab_plugin="$ZSH_CONFIG/plugins/fzf-tab/fzf-tab.plugin.zsh"
+        if [[ -r "$fzf_tab_plugin" ]]; then
+            source "$fzf_tab_plugin"
+        else
+            print -u2 "zsh: required plugin not found or unreadable: $fzf_tab_plugin"
+        fi
     fi
     unfunction _init_fzf
 }
