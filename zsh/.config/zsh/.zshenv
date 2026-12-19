@@ -22,7 +22,7 @@ if [[ -f "$ZSH_CONFIG/.secret.zshenv" ]]; then
 
     if [[ ! -O "$ZSH_CONFIG/.secret.zshenv" ]]; then
         print -u2 "zsh: refusing to source secret file not owned by current user: $ZSH_CONFIG/.secret.zshenv"
-    elif (( _secret_file_mode & 077 )); then
+    elif (( _secret_file_mode & 8#077 )); then
         print -u2 "zsh: refusing to source secret file with group/world permissions: $ZSH_CONFIG/.secret.zshenv"
         print -u2 "zsh: run: chmod 600 $ZSH_CONFIG/.secret.zshenv"
     else
