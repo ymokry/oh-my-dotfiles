@@ -54,11 +54,7 @@ get_host_name() {
 }
 
 is_root_user() {
-    if [[ "$(whoami)" = *"root"* ]]; then
-        return 0
-    else
-        return 1
-    fi
+    [[ "${EUID:-$(id -u)}" -eq 0 ]]
 }
 
 is_gui_env() {
