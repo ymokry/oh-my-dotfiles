@@ -16,6 +16,9 @@ if [ ! -d "$OMD_CACHE" ]; then
     mkdir -p "$OMD_CACHE"
 fi
 
+# All relative operations ('stow', 'git submodule') must run from the repo root
+cd "$OMD"
+
 # Run setup on fresh installation
 if check_setup_flag; then
     # Request and keep the administrator password active.
@@ -32,8 +35,8 @@ fi
 
 # Make sure all submodules
 # are pulled and updated
-git submodule init
-git submodule update
+git -C "$OMD" submodule init
+git -C "$OMD" submodule update
 
 # List of directories to be synced
 # with all users, including root

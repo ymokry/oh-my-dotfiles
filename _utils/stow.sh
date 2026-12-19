@@ -12,6 +12,6 @@ link_config() {
         err "Target arg required for 'stow' to link"
     fi
 
-    # -v: Verbose, -R: Restow, -t: Target
-    stow -v -R -t "$user" "$target"
+    # -v: Verbose, -R: Restow, -d: Stow dir, -t: Target
+    stow -v -R -d "$OMD" -t "$user" "$target"
 }
