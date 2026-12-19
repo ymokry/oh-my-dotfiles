@@ -1,31 +1,30 @@
 function _init_superfile {
     if command -v spf &>/dev/null; then
         spf() {
-            # Ask the binary where it writes the lastdir file, so this works for every
-            # installation method (Homebrew, package managers, manual install, ...)
-            # assigned inside `if`: `export VAR="$(...)"` always reports success, so a
-            # failed lookup would go unnoticed (SC2155)
-            if SPF_LAST_DIR="$(command spf path-list --lastdir-file)"; then
-                export SPF_LAST_DIR
+            # Requires a superfile version with `path-list --lastdir-file`.
+            # Older versions simply skip the lastdir/source handling below.
+            local spf_last_dir=''
+            if spf_last_dir="$(command spf path-list --lastdir-file 2>/dev/null)"; then
+                [[ "$spf_last_dir" == /* ]] || spf_last_dir=''
             else
-                SPF_LAST_DIR=''
+                spf_last_dir=''
             fi
 
             command spf "$@"
             local spf_status=$?
 
-            if [[ -n "$SPF_LAST_DIR" && -f "$SPF_LAST_DIR" ]]; then
+            if [[ -n "$spf_last_dir" && -f "$spf_last_dir" ]]; then
                 zmodload zsh/stat
                 local -i spf_file_mode
-                zstat -A spf_file_mode +mode "$SPF_LAST_DIR"
+                zstat -A spf_file_mode +mode "$spf_last_dir"
 
-                if [[ -O "$SPF_LAST_DIR" && -r "$SPF_LAST_DIR" ]] && (( (spf_file_mode & 8#022) == 0 )); then
-                    . "$SPF_LAST_DIR"
+                if [[ -O "$spf_last_dir" && -r "$spf_last_dir" ]] && (( (spf_file_mode & 8#022) == 0 )); then
+                    . "$spf_last_dir"
                 else
-                    print -u2 "spf: refusing to source lastdir file with unsafe ownership or permissions: $SPF_LAST_DIR"
+                    print -u2 "spf: refusing to source lastdir file with unsafe ownership or permissions: $spf_last_dir"
                 fi
 
-                rm -f -- "$SPF_LAST_DIR" &>/dev/null
+                rm -f -- "$spf_last_dir" &>/dev/null
             fi
 
             return $spf_status
