@@ -6,9 +6,6 @@ function _init_cache {
         mkdir -p $zsh_cache
     fi
 
-    # Disable .zsh_sessions
-    export SHELL_SESSIONS_DISABLE=1
-
     # Move completions dump to 'zsh' cache
     zstyle ':completion:*' dumpfile "$zsh_cache/.zcompdump"
     # Move completions cache to 'zsh' cache
