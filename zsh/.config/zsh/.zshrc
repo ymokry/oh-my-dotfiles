@@ -1,3 +1,6 @@
+# Interactive shell layer. Process-wide environment belongs in .zshenv.
+# Load order: helpers -> required plugins/modules -> lazy integrations.
+
 # Uncomment to measure performance
 # zmodload zsh/zprof
 

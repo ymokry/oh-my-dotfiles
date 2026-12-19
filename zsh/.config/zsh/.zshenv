@@ -1,3 +1,6 @@
+# Process-wide environment layer: loaded by every zsh invocation, including
+# non-interactive shells. Keep interactive-only settings in .zshrc.
+
 # Global path references
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
@@ -59,6 +62,9 @@ fi
 
 # Docker config home (completion setup stays lazy in .zshrc)
 export DOCKER_CONFIG="${DOCKER_CONFIG:-${XDG_DATA_HOME:-$HOME/.local/share}/docker}"
+
+# Less history file
+export LESSHISTFILE="$XDG_CACHE_HOME/zsh/.lesshst"
 
 # Optional platform-specific environment overrides (gitignored)
 if [[ -r "$ZSH_CONFIG/override.env.zsh" ]]; then
