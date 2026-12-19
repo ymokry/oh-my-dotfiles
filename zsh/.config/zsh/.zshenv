@@ -12,7 +12,19 @@ typeset -U PATH
 export PATH="$HOME/.local/bin:$PATH"
 
 if [[ -f "$ZSH_CONFIG/.secret.zshenv" ]]; then
-    source "$ZSH_CONFIG/.secret.zshenv"
+    zmodload zsh/stat
+    zstat -A _secret_file_mode +mode "$ZSH_CONFIG/.secret.zshenv"
+
+    if [[ ! -O "$ZSH_CONFIG/.secret.zshenv" ]]; then
+        print -u2 "zsh: refusing to source secret file not owned by current user: $ZSH_CONFIG/.secret.zshenv"
+    elif (( _secret_file_mode & 077 )); then
+        print -u2 "zsh: refusing to source secret file with group/world permissions: $ZSH_CONFIG/.secret.zshenv"
+        print -u2 "zsh: run: chmod 600 $ZSH_CONFIG/.secret.zshenv"
+    else
+        source "$ZSH_CONFIG/.secret.zshenv"
+    fi
+
+    unset _secret_file_mode
 fi
 
 # Open-source C/C++ package manager
