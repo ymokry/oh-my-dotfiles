@@ -25,5 +25,4 @@
     # fzf/fzf-tab modules run after compinit)
     local zcompdump="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/.zcompdump"
     autoload -Uz compinit && compinit -d "$zcompdump"
-
 }

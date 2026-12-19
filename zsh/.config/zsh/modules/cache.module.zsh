@@ -8,5 +8,4 @@
 
     # Move completions cache to 'zsh' cache
     zstyle ':completion:*' cache-path "$zsh_cache/.zcompcache"
-
 }

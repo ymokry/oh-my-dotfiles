@@ -21,7 +21,7 @@
             ZVM_LINE_INIT_MODE=$ZVM_MODE_INSERT
             # Disable the cursor style feature
             ZVM_CURSOR_STYLE_ENABLED=false
-            # CHANGE STYLES FOR VISUAL MODE
+            # Visual mode highlight colors
             ZVM_VI_HIGHLIGHT_FOREGROUND="#C0CAF5"
             ZVM_VI_HIGHLIGHT_BACKGROUND="#283457"
             # Optional: make yanks available to other apps.
@@ -52,5 +52,4 @@
     else
         print -u2 "zsh: required plugin not found or unreadable: $plugin"
     fi
-
 }

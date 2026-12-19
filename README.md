@@ -5,6 +5,22 @@ To load and run the installer on a fresh system, run:
 curl -sSf -L https://raw.githubusercontent.com/ymokry/oh-my-dotfiles/main/install | sh -s
 ```
 
+## Requirements and setup
+
+- Installer requires `curl`, `unzip`, and `bash`.
+- `setup` requires `git` and `stow`; it initializes/updates git submodules and links configs with stow.
+- Plugins under `zsh/.config/zsh/plugins` are git submodules; initialize them with `git submodule update --init` or run `setup`.
+
+## Stow layout and secrets
+
+The `zsh` package exposes `.zshrc`, `.zshenv`, `.hushlogin`, and
+`.config/zsh`. Package-root symlinks `zsh/.zshrc` and `zsh/.zshenv` point into
+`.config/zsh/` consistently.
+
+The optional `zsh/.config/zsh/.secret.zshenv` file is gitignored and sourced by
+`.zshenv` only if it is owned by the current user and has no group/world
+permissions (`chmod 600` recommended); otherwise it is refused with a warning.
+
 ## Zsh configuration
 
 The zsh setup is split into two layers:
@@ -21,3 +37,10 @@ are loaded from `.zshrc` (sync or via `zsh-defer`). Gitignored optional hooks:
 `override.env.zsh` for environment overrides and `override.zsh` for late
 interactive overrides. Set `ZSH_DEBUG=1` to disable `zsh-defer` output
 suppression while debugging.
+
+## Development checks
+
+- Syntax-check zsh config: `_scripts/check-zsh.sh`
+- Profile shell startup: `ZSH_PROFILE=1 zsh -i`
+- ShellCheck, if installed, is only used for bash/sh setup scripts; zsh files
+  are not supported by ShellCheck.

@@ -19,5 +19,4 @@
     if [[ -n "$brew_bin" ]]; then
         eval "$("$brew_bin" shellenv)"
     fi
-
 }

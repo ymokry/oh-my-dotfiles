@@ -16,5 +16,4 @@
             source "$completions"
         fi
     fi
-
 }

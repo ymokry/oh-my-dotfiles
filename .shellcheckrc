@@ -1,3 +1,4 @@
-shell=bash
+# ShellCheck applies to bash/sh setup scripts only.
+# zsh config files are checked with _scripts/check-zsh.sh.
 external-sources=true
 source-path=SCRIPTDIR

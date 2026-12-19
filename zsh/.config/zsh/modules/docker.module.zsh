@@ -18,5 +18,4 @@
 
         FPATH="$completions_path:$FPATH"
     fi
-
 }

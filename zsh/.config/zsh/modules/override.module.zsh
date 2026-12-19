@@ -7,5 +7,4 @@
     if [[ -r "$override" ]]; then
         source "$override"
     fi
-
 }

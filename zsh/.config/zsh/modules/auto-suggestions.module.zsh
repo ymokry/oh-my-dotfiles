@@ -11,5 +11,4 @@
     else
         print -u2 "zsh: required plugin not found or unreadable: $plugin"
     fi
-
 }

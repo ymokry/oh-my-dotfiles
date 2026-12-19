@@ -1,8 +1,10 @@
 # Interactive shell layer. Process-wide environment belongs in .zshenv.
 # Load order: helpers -> required plugins/modules -> lazy integrations.
 
-# Uncomment to measure performance
-# zmodload zsh/zprof
+# Set ZSH_PROFILE=1 to profile shell startup
+if [[ -n ${ZSH_PROFILE-} ]]; then
+    zmodload zsh/zprof
+fi
 
 # ZSH_CONFIG, ZSH_PLUGINS_DIR, and ZSH_MODULES_DIR are set by ~/.zshenv
 : "${ZSH_CONFIG:?ZSH_CONFIG is not set; source ~/.zshenv first}"
@@ -46,22 +48,20 @@ unset plugin
 # Check 'zsh' cache before other initializations
 required_source "$ZSH_MODULES_DIR/cache.module.zsh" || return 1
 
-# Keep above all the lazy-loaded modules
+# Lazy loader must be initialized before deferred modules
 required_source "$ZSH_PLUGINS_DIR/zsh-defer/zsh-defer.plugin.zsh" || return 1
 
-# Have no idea when to do that
+# History options and persistent history file
 required_source "$ZSH_MODULES_DIR/history.module.zsh" || return 1
 
-# Apply custom stuff when nothing else
-# is left to do before lazy loading
+# Interactive keybindings and aliases (must load before lazy plugins)
 required_source "$ZSH_CONFIG/keybindings.zsh" || return 1
 required_source "$ZSH_CONFIG/aliases.zsh" || return 1
 
 # Enable VIM mode
 required_source "$ZSH_MODULES_DIR/vim.module.zsh" || return 1
 
-# Always keep the last
-# in the sync load sequence
+# Prompt initialization must stay last in the sync sequence
 required_source "$ZSH_MODULES_DIR/oh-my-posh.module.zsh" || return 1
 
 # Lazy modules start here
@@ -76,8 +76,7 @@ defer_source "$ZSH_MODULES_DIR/completions.module.zsh"
 # after completions and before styling
 defer_source "$ZSH_MODULES_DIR/fzf.module.zsh"
 
-# Shell integrations and initializations,
-# there's no particular order
+# Deferred shell integrations (no strict dependency between these)
 defer_source "$ZSH_MODULES_DIR/cnf.module.zsh"
 defer_source "$ZSH_MODULES_DIR/fnm.module.zsh"
 defer_source "$ZSH_MODULES_DIR/zoxide.module.zsh"
@@ -93,5 +92,6 @@ defer_source "$ZSH_MODULES_DIR/override.module.zsh"
 defer_source "$ZSH_MODULES_DIR/auto-suggestions.module.zsh"
 defer_source "$ZSH_MODULES_DIR/syntax-highlighting.module.zsh"
 
-# Uncomment to measure performance
-# zprof
+if [[ -n ${ZSH_PROFILE-} ]]; then
+    zprof
+fi

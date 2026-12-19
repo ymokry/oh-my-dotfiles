@@ -30,5 +30,4 @@
             return $spf_status
         }
     fi
-
 }

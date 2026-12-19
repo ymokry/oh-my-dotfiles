@@ -6,5 +6,4 @@
         export EDITOR="vi"
     fi
     export VISUAL="$EDITOR"
-
 }
