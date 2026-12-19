@@ -1,4 +1,4 @@
-function _init_vim {
+() {
     local plugin="$ZSH_CONFIG/plugins/zsh-vi-mode/zsh-vi-mode.plugin.zsh"
 
     if [[ -r "$plugin" ]]; then
@@ -53,7 +53,4 @@ function _init_vim {
         print -u2 "zsh: required plugin not found or unreadable: $plugin"
     fi
 
-    unfunction _init_vim
 }
-
-_init_vim

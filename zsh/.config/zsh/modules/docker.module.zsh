@@ -1,4 +1,4 @@
-function _init_docker {
+() {
     # Set up `docker` completions if installed
     if command -v docker >/dev/null 2>&1; then
         local completions_path="$DOCKER_CONFIG/completions"
@@ -19,7 +19,4 @@ function _init_docker {
         FPATH="$completions_path:$FPATH"
     fi
 
-    unfunction _init_docker
 }
-
-_init_docker

@@ -1,4 +1,4 @@
-function _init_completions {
+() {
     local completions="$ZSH_CONFIG/plugins/zsh-completions/src"
 
     if [ -d "$completions" ]; then
@@ -26,7 +26,4 @@ function _init_completions {
     local zcompdump="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/.zcompdump"
     autoload -Uz compinit && compinit -d "$zcompdump"
 
-    unfunction _init_completions
 }
-
-_init_completions

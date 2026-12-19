@@ -1,4 +1,4 @@
-function _init_yarn() {
+() {
     local yarn_home="${XDG_DATA_HOME:-$HOME/.local/share}/yarn"
 
     # Classic: global packages dir. Berry: globalFolder (metadata, plugins, etc.)
@@ -18,7 +18,4 @@ function _init_yarn() {
         export PATH="$YARN_PREFIX/bin:$PATH"
     fi
 
-    unfunction _init_yarn
 }
-
-_init_yarn

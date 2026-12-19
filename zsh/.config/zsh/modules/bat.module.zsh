@@ -1,4 +1,4 @@
-function _init_bat {
+() {
     if command -v bat &>/dev/null; then
         local config theme_name
         if config="$(bat --config-file 2>/dev/null)" && [[ -f "$config" ]]; then
@@ -22,7 +22,4 @@ function _init_bat {
         fi
     fi
 
-    unfunction _init_bat
 }
-
-_init_bat

@@ -1,6 +1,6 @@
 # https://docs.brew.sh/Command-Not-Found
 
-function _init_cnf() {
+() {
     if command -v brew &>/dev/null; then
         local brew_repo cnf_handler
         if brew_repo="$(brew --repository 2>/dev/null)"; then
@@ -11,7 +11,4 @@ function _init_cnf() {
             fi
         fi
     fi
-    unfunction _init_cnf
 }
-
-_init_cnf

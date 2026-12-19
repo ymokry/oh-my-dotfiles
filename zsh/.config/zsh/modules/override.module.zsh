@@ -1,4 +1,4 @@
-function _init_override() {
+() {
     # Late interactive overrides (gitignored). Runs after integration modules
     # and before auto-suggestions/syntax-highlighting. Use override.env.zsh
     # in .zshenv for process-wide environment overrides.
@@ -8,7 +8,4 @@ function _init_override() {
         source "$override"
     fi
 
-    unfunction _init_override
 }
-
-_init_override

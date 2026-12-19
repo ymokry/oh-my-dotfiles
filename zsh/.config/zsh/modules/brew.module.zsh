@@ -1,4 +1,4 @@
-function _init_brew {
+() {
     local brew_bin
 
     if (( $+commands[brew] )); then
@@ -20,7 +20,4 @@ function _init_brew {
         eval "$("$brew_bin" shellenv)"
     fi
 
-    unfunction _init_brew
 }
-
-_init_brew

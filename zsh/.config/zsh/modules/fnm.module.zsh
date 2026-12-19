@@ -1,4 +1,4 @@
-function _init_fnm() {
+() {
     if command -v fnm &>/dev/null; then
         # Expose fnm envs
         eval "$(fnm env --use-on-cd --shell zsh)"
@@ -11,7 +11,4 @@ function _init_fnm() {
         # Node.js is installed via setup, not during shell startup:
         #   fnm install --lts && fnm default lts-latest
     fi
-    unfunction _init_fnm
 }
-
-_init_fnm

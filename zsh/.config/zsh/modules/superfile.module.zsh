@@ -1,4 +1,4 @@
-function _init_superfile {
+() {
     if command -v spf &>/dev/null; then
         spf() {
             # Requires a superfile version with `path-list --lastdir-file`.
@@ -31,7 +31,4 @@ function _init_superfile {
         }
     fi
 
-    unfunction _init_superfile
 }
-
-_init_superfile

@@ -1,4 +1,4 @@
-function _init_fzf() {
+() {
     if command -v fzf &>/dev/null; then
         # Apply 'tokyonight_night' color theme
         # https://github.com/folke/tokyonight.nvim/blob/main/extras/fzf/tokyonight_night.sh
@@ -115,7 +115,4 @@ function _init_fzf() {
             print -u2 "zsh: required plugin not found or unreadable: $fzf_tab_plugin"
         fi
     fi
-    unfunction _init_fzf
 }
-
-_init_fzf
