@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Install BUN
 
 if ! command -v bun &>/dev/null; then

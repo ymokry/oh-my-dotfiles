@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Install brew packages
 
 # Make sure 'brew' command is available

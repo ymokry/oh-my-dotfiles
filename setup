@@ -7,8 +7,11 @@ OMD="${XDG_CONFIG_HOME:-$HOME/.config}/oh-my-dotfiles"
 OMD_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-dotfiles"
 
 # Include shared helpers
+# shellcheck source=_utils/shared.sh
 source "$OMD/_utils/shared.sh"
+# shellcheck source=_utils/setup.sh
 source "$OMD/_utils/setup.sh"
+# shellcheck source=_utils/stow.sh
 source "$OMD/_utils/stow.sh"
 
 # Check cache directory
@@ -25,6 +28,7 @@ if ! setup_done; then
     OMD_SETUP_SCRIPT="$OMD/_setup/$(get_host).sh"
 
     if [[ -f "$OMD_SETUP_SCRIPT" ]]; then
+        # shellcheck disable=SC1090
         source "$OMD_SETUP_SCRIPT"
     fi
 

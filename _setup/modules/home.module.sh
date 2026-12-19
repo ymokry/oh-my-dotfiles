@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Make sure home directories are created so `stow` link only internals instead
 # of entire directories
 home_dirs=(

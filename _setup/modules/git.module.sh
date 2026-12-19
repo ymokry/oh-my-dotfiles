@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Initialize git for dotfiles
 
 if [ ! -d "$OMD/.git" ]; then

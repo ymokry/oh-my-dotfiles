@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Configure OS defaults
 # docs: https://macos-defaults.com
 # github: https://github.com/yannbertrand/macos-defaults

@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Setup xcode-select
 
 if ! xcode-select -p &>/dev/null; then

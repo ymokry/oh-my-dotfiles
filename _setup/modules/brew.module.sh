@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Install brew
 
 if [[ ! -d "/opt/homebrew" ]]; then

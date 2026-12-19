@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Setup rust toolchain
 
 if ! command -v rustup &>/dev/null; then
