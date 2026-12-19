@@ -33,7 +33,10 @@ source "$ZSH_CONFIG/modules/vim.module.zsh"
 source "$ZSH_CONFIG/modules/oh-my-posh.module.zsh"
 
 # Lazy modules start here
-# 'compinit' has the highest priority
+# Docker completions must be generated before compinit scans FPATH
+zsh-defer source "$ZSH_CONFIG/modules/docker.module.zsh"
+
+# 'compinit' has the highest priority after that
 zsh-defer source "$ZSH_CONFIG/modules/completions.module.zsh"
 
 # As per docs 'fzf' should be loaded
@@ -51,7 +54,6 @@ zsh-defer source "$ZSH_CONFIG/modules/superfile.module.zsh"
 zsh-defer source "$ZSH_CONFIG/modules/rust.module.zsh"
 zsh-defer source "$ZSH_CONFIG/modules/go.module.zsh"
 zsh-defer source "$ZSH_CONFIG/modules/pi.module.zsh"
-zsh-defer source "$ZSH_CONFIG/modules/docker.module.zsh"
 
 # Make platform specific overrides
 zsh-defer source "$ZSH_CONFIG/modules/override.module.zsh"
