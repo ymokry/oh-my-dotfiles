@@ -1,10 +1,8 @@
 # Uncomment to measure performance
 # zmodload zsh/zprof
 
-# Source envs on top as they may be
-# referenced by other modules
-ZSH_CONFIG="$HOME/.config/zsh"
-source "$ZSH_CONFIG/.zshenv"
+# ZSH_CONFIG is set by ~/.zshenv, which zsh sources automatically
+ZSH_CONFIG="${ZSH_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/zsh}"
 
 # Keep on top because other modules
 # may rely on brew formulae

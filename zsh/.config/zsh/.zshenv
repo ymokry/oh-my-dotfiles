@@ -2,11 +2,14 @@
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_CACHE_HOME="$HOME/.cache"
 
+# Zsh config root; also valid when loaded as ~/.zshenv
+ZSH_CONFIG="${ZSH_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/zsh}"
+
 # List local executables
 export PATH="$HOME/.local/bin:$PATH"
 
 if [[ -f "$ZSH_CONFIG/.secret.zshenv" ]]; then
-    source $ZSH_CONFIG/.secret.zshenv
+    source "$ZSH_CONFIG/.secret.zshenv"
 fi
 
 # Open-source C/C++ package manager
