@@ -1,10 +1,9 @@
-#History
-HISTFILE="$XDG_CACHE_HOME/zsh/.zsh_history"
+# History (persistent state, not disposable cache)
+HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
+[[ -d "${HISTFILE:h}" ]] || mkdir -p -- "${HISTFILE:h}"
 # Size
 HISTSIZE=10000
 SAVEHIST=$HISTSIZE
-# Erase duplicates
-HISTDUP=erase
 
 # Append commands instead of overriding
 setopt appendhistory
