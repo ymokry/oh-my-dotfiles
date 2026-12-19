@@ -2,17 +2,12 @@
 # Requires: _utils/shared.sh (OMD, `err` set by `setup`)
 
 link_config() {
-    if ! command -v stow >/dev/null 2>&1; then
-        err "'stow' is not installed or not in \$PATH"
-    fi
+    local target="${1:-}"
+    local target_dir="${2:-$HOME}"
 
-    local target=$1
-    local user=${2:-$HOME}
-
-    if [ -z "$target" ]; then
-        err "Target arg required for 'stow' to link"
-    fi
+    [[ -n "$target" ]] || err "Target arg required for 'stow' to link"
+    command -v stow >/dev/null 2>&1 || err "'stow' is not installed or not in \$PATH"
 
     # -v: Verbose, -R: Restow, -d: Stow dir, -t: Target
-    stow -v -R -d "$OMD" -t "$user" "$target"
+    stow -v -R -d "$OMD" -t "$target_dir" "$target"
 }

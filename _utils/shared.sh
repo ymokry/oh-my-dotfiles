@@ -4,15 +4,15 @@
 : "${OMD:?OMD must be set before sourcing shared.sh}"
 
 timestamp() {
-    echo $(date '+%Y-%m-%d %H:%M:%S')
+    date '+%Y-%m-%d %H:%M:%S'
 }
 
 say() {
-    echo "[$(timestamp)] $1"
+    printf '[%s] %s\n' "$(timestamp)" "$*"
 }
 
 err() {
-    say "Error: $1" >&2
+    printf '[%s] error: %s\n' "$(timestamp)" "$*" >&2
     exit 1
 }
 
@@ -43,24 +43,13 @@ get_host_arch() {
     esac
 }
 
-get_package_manager() {
-    local host
-    host=$(get_host)
-
-    case "$host" in
-    mac) echo "brew" ;;
-    linux) echo "apt" ;;
-    *) err "Unknown host detected" ;;
-    esac
-}
-
 get_host_name() {
     local host
     host=$(get_host)
 
     case "$host" in
-    mac) echo "Machine" ;;
-    linux) echo "Satellite" ;;
+    mac) printf 'Machine\n' ;;
+    linux) printf 'Satellite\n' ;;
     *) err "Unknown host detected" ;;
     esac
 }
@@ -70,9 +59,5 @@ is_root_user() {
 }
 
 is_gui_env() {
-    if [ "$(get_host)" = "mac" ]; then
-        return 0
-    else
-        return 1
-    fi
+    [[ "$(get_host)" == mac ]]
 }
