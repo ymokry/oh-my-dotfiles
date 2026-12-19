@@ -37,9 +37,9 @@
         "mdHr": "#ff9e64",
         "mdListBullet": "#ff9e64",
 
-        "toolDiffAdded": "#243e4a",
-        "toolDiffRemoved": "#4a272f",
-        "toolDiffContext": "#394b70",
+        "toolDiffAdded": "#9ece6a",
+        "toolDiffRemoved": "#f7768e",
+        "toolDiffContext": "#a9b1d6",
 
         "syntaxComment": "#565f89",
         "syntaxKeyword": "#9d7cd8",
