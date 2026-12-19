@@ -3,7 +3,7 @@ function _init_cache {
 
     # Check 'zsh' cache directory
     if [ ! -d "$zsh_cache" ]; then
-        mkdir -p $zsh_cache
+        mkdir -p -- "$zsh_cache"
     fi
 
     # Move completions dump to 'zsh' cache

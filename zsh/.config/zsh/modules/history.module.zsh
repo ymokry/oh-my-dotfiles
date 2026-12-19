@@ -3,7 +3,7 @@ HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
 [[ -d "${HISTFILE:h}" ]] || mkdir -p -- "${HISTFILE:h}"
 # Size
 HISTSIZE=10000
-SAVEHIST=$HISTSIZE
+SAVEHIST="$HISTSIZE"
 
 # Append commands instead of overriding
 setopt appendhistory
