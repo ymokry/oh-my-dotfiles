@@ -63,7 +63,7 @@ function _init_fzf() {
 
             case "$command" in
             cd) fzf --preview 'eza --tree --color=always {} | head -n 200' "$@" ;;
-            export | unset) fzf --preview "eval 'echo \$'{}" "$@" ;;
+            export | unset) fzf --preview "printenv -- {}" "$@" ;;
             ssh) fzf --preview 'dig {}' "$@" ;;
             *) fzf --preview "$show_file_or_dir_preview" "$@" ;;
             esac
