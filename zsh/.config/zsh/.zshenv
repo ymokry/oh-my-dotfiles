@@ -57,3 +57,8 @@ fi
 
 # Docker config home (completion setup stays lazy in .zshrc)
 export DOCKER_CONFIG="${DOCKER_CONFIG:-${XDG_DATA_HOME:-$HOME/.local/share}/docker}"
+
+# Optional platform-specific environment overrides (gitignored)
+if [[ -r "$ZSH_CONFIG/override.env.zsh" ]]; then
+    source "$ZSH_CONFIG/override.env.zsh"
+fi

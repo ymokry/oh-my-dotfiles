@@ -82,7 +82,7 @@ defer_source "$ZSH_CONFIG/modules/bun.module.zsh"
 defer_source "$ZSH_CONFIG/modules/bat.module.zsh"
 defer_source "$ZSH_CONFIG/modules/superfile.module.zsh"
 
-# Make platform specific overrides
+# Make late platform-specific interactive overrides (override.zsh)
 defer_source "$ZSH_CONFIG/modules/override.module.zsh"
 
 # Do suggestions and syntax highlighting
