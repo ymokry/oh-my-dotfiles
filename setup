@@ -31,6 +31,12 @@ if ! setup_done; then
     mark_setup_done
 fi
 
+# Tools needed for the remaining steps (installed by the fresh-setup
+# modules above on a new machine)
+for dependency in git stow; do
+    command -v "$dependency" >/dev/null 2>&1 || err "'$dependency' is required but not installed"
+done
+
 # Make sure all submodules
 # are pulled and updated
 git -C "$OMD" submodule init
@@ -65,7 +71,7 @@ gui=(
     ssh
 )
 
-say "Linking configs for '$USER'"
+say "Linking configs for '${USER:-$(id -un)}'"
 
 for base_item in "${base[@]}"; do
     link_config "$base_item"
