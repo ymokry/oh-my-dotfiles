@@ -1,3 +1,8 @@
+# shellcheck shell=bash
+# Shared helpers. Requires OMD to be set by the entrypoint.
+
+: "${OMD:?OMD must be set before sourcing shared.sh}"
+
 timestamp() {
     echo $(date '+%Y-%m-%d %H:%M:%S')
 }

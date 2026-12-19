@@ -1,4 +1,5 @@
-source "$OMD/_utils/shared.sh"
+# shellcheck shell=bash
+# Requires: _utils/shared.sh (OMD, `err` set by `setup`)
 
 link_config() {
     if ! command -v stow >/dev/null 2>&1; then

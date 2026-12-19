@@ -1,4 +1,5 @@
-source "$OMD/_utils/shared.sh"
+# shellcheck shell=bash
+# Requires: _utils/shared.sh (OMD, OMD_CACHE set by `setup`)
 
 OMD_SETUP_FLAG="$OMD_CACHE/.setup_history"
 
