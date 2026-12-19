@@ -314,7 +314,7 @@
   "paste_with_shift": false,
   "pause_browser_media": false,
   "raw_dictation_hotkey": null,
-  "recording_audio_behavior": "do_nothing",
+  "recording_audio_behavior": "pause_media",
   "recording_duck_volume": 0.2,
   "release_microphone_while_idle": true,
   "screen_vocabulary": true,
@@ -410,13 +410,13 @@
   "second_dictation_hotkey": null,
   "share_dictation_shortcut": false,
   "shortcut_mode": "hold",
-  "show_dock_icon": true,
+  "show_dock_icon": false,
   "sound_effect_volume": 0.5,
   "sound_effects": true,
   "sound_theme": "classic",
   "terminal_paste_hotkey": null,
   "transcription": {
-    "language": "pl",
+    "language": "en",
     "model": "parakeet_v3"
   },
   "transcription_device": "auto",
@@ -426,7 +426,7 @@
       "model": "parakeet_unified_en"
     },
     {
-      "language": "pl",
+      "language": "en",
       "model": "parakeet_v3"
     }
   ],
