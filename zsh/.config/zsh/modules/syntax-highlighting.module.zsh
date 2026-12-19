@@ -1,5 +1,5 @@
 () {
-    local plugin="$ZSH_CONFIG/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh"
+    local plugin="$ZSH_PLUGINS_DIR/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh"
 
     if [[ -r "$plugin" ]]; then
         source "$plugin"

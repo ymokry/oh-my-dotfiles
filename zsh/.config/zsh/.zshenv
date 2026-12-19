@@ -9,6 +9,8 @@ export SHELL_SESSIONS_DISABLE=1
 
 # Zsh config root; also valid when loaded as ~/.zshenv
 ZSH_CONFIG="${ZSH_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/zsh}"
+ZSH_PLUGINS_DIR="$ZSH_CONFIG/plugins"
+ZSH_MODULES_DIR="$ZSH_CONFIG/modules"
 
 # Keep PATH free of duplicate entries across shells and modules
 typeset -U PATH
@@ -40,14 +42,14 @@ if [[ -d "$XDG_DATA_HOME/vcpkg" ]]; then
 fi
 
 # Homebrew must be initialized before toolchain modules that rely on it
-source "$ZSH_CONFIG/modules/brew.module.zsh"
+source "$ZSH_MODULES_DIR/brew.module.zsh"
 
 # Editor and process-wide toolchain environment
-source "$ZSH_CONFIG/modules/editor.module.zsh"
-source "$ZSH_CONFIG/modules/go.module.zsh"
-source "$ZSH_CONFIG/modules/rust.module.zsh"
-source "$ZSH_CONFIG/modules/yarn.module.zsh"
-source "$ZSH_CONFIG/modules/pi.module.zsh"
+source "$ZSH_MODULES_DIR/editor.module.zsh"
+source "$ZSH_MODULES_DIR/go.module.zsh"
+source "$ZSH_MODULES_DIR/rust.module.zsh"
+source "$ZSH_MODULES_DIR/yarn.module.zsh"
+source "$ZSH_MODULES_DIR/pi.module.zsh"
 
 # Bun install home (completion setup stays lazy in .zshrc)
 export BUN_INSTALL="${XDG_DATA_HOME:-$HOME/.local/share}/bun"

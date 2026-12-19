@@ -1,5 +1,5 @@
 () {
-    local plugin="$ZSH_CONFIG/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
+    local plugin="$ZSH_PLUGINS_DIR/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
     if [[ -r "$plugin" ]]; then
         source "$plugin"

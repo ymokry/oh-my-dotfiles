@@ -108,7 +108,7 @@
             print -u2 "zsh: fzf does not support '--zsh' (requires fzf >= 0.48); skipping fzf shell integration"
         fi
 
-        local fzf_tab_plugin="$ZSH_CONFIG/plugins/fzf-tab/fzf-tab.plugin.zsh"
+        local fzf_tab_plugin="$ZSH_PLUGINS_DIR/fzf-tab/fzf-tab.plugin.zsh"
         if [[ -r "$fzf_tab_plugin" ]]; then
             source "$fzf_tab_plugin"
         else

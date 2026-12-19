@@ -1,5 +1,5 @@
 () {
-    local plugin="$ZSH_CONFIG/plugins/zsh-vi-mode/zsh-vi-mode.plugin.zsh"
+    local plugin="$ZSH_PLUGINS_DIR/zsh-vi-mode/zsh-vi-mode.plugin.zsh"
 
     if [[ -r "$plugin" ]]; then
         # Set initial Oh My Posh Vi mode to INSERT

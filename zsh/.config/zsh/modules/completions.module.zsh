@@ -1,5 +1,5 @@
 () {
-    local completions="$ZSH_CONFIG/plugins/zsh-completions/src"
+    local completions="$ZSH_PLUGINS_DIR/zsh-completions/src"
 
     if [ -d "$completions" ]; then
         FPATH="$completions:$FPATH"
