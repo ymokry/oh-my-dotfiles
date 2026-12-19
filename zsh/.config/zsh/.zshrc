@@ -47,6 +47,7 @@ zsh-defer source "$ZSH_CONFIG/modules/fzf.module.zsh"
 # there's no particular order
 zsh-defer source "$ZSH_CONFIG/modules/cnf.module.zsh"
 zsh-defer source "$ZSH_CONFIG/modules/fnm.module.zsh"
+zsh-defer source "$ZSH_CONFIG/modules/yarn.module.zsh"
 zsh-defer source "$ZSH_CONFIG/modules/zoxide.module.zsh"
 zsh-defer source "$ZSH_CONFIG/modules/bun.module.zsh"
 zsh-defer source "$ZSH_CONFIG/modules/bat.module.zsh"
