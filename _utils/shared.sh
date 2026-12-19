@@ -30,6 +30,14 @@ get_host() {
     esac
 }
 
+get_host_arch() {
+    case "$(uname -m)" in
+    arm64 | aarch64 | armv7l | armv6l) printf 'arm\n' ;;
+    x86_64 | amd64 | i386 | i686) printf 'x86\n' ;;
+    *) err "unsupported architecture: $(uname -m)" ;;
+    esac
+}
+
 get_package_manager() {
     local host
     host=$(get_host)
