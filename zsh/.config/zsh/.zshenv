@@ -38,3 +38,22 @@ if [[ -d "$XDG_DATA_HOME/vcpkg" ]]; then
     export VCPKG_DISABLE_METRICS=1
     export VCPKG_ROOT="$XDG_DATA_HOME/vcpkg"
 fi
+
+# Homebrew must be initialized before toolchain modules that rely on it
+source "$ZSH_CONFIG/modules/brew.module.zsh"
+
+# Editor and process-wide toolchain environment
+source "$ZSH_CONFIG/modules/editor.module.zsh"
+source "$ZSH_CONFIG/modules/go.module.zsh"
+source "$ZSH_CONFIG/modules/rust.module.zsh"
+source "$ZSH_CONFIG/modules/yarn.module.zsh"
+source "$ZSH_CONFIG/modules/pi.module.zsh"
+
+# Bun install home (completion setup stays lazy in .zshrc)
+export BUN_INSTALL="${XDG_DATA_HOME:-$HOME/.local/share}/bun"
+if [[ -d "$BUN_INSTALL/bin" ]]; then
+    export PATH="$BUN_INSTALL/bin:$PATH"
+fi
+
+# Docker config home (completion setup stays lazy in .zshrc)
+export DOCKER_CONFIG="${DOCKER_CONFIG:-${XDG_DATA_HOME:-$HOME/.local/share}/docker}"

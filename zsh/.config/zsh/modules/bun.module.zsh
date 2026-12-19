@@ -1,9 +1,4 @@
 function _init_bun() {
-    export BUN_INSTALL="${XDG_DATA_HOME:-$HOME/.local/share}/bun"
-    if [[ -d "$BUN_INSTALL/bin" ]]; then
-        export PATH="$BUN_INSTALL/bin:$PATH"
-    fi
-
     if command -v bun &>/dev/null; then
         local completions="$BUN_INSTALL/_bun"
 

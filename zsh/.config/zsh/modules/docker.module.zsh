@@ -1,8 +1,6 @@
 function _init_docker {
     # Set up `docker` completions if installed
     if command -v docker >/dev/null 2>&1; then
-        export DOCKER_CONFIG="${XDG_DATA_HOME:-$HOME/.local/share}/docker"
-
         local completions_path="$DOCKER_CONFIG/completions"
         local completion_file="$completions_path/_docker"
 
