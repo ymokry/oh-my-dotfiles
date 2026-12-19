@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 
 # Colors
-set -ogq @th_bg "#1A1B26" # Background
-set -ogq @th_fg "#C0CAF5" # Foreground
-set -ogq @th_hl "#283457" # Highlight
-set -ogq @th_og "#FF9E64" # Orange
-set -ogq @th_ca "#27A1B9" # Cyan
+set -gq @th_bg "#1A1B26" # Background
+set -gq @th_fg "#C0CAF5" # Foreground
+set -gq @th_hl "#283457" # Highlight
+set -gq @th_og "#FF9E64" # Orange
+set -gq @th_ca "#27A1B9" # Cyan
 
 # Sets the style for copy/selection mode
 set -g mode-style "bg=#{@th_hl},fg=#{@th_fg}"
