@@ -12,11 +12,14 @@ function _init_superfile {
             fi
 
             command spf "$@"
+            local spf_status=$?
 
-            [ ! -f "$SPF_LAST_DIR" ] || {
+            if [[ -n "$SPF_LAST_DIR" && -f "$SPF_LAST_DIR" ]]; then
                 . "$SPF_LAST_DIR"
-                rm -f -- "$SPF_LAST_DIR" >/dev/null
-            }
+                rm -f -- "$SPF_LAST_DIR" &>/dev/null
+            fi
+
+            return $spf_status
         }
     fi
 
