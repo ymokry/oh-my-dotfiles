@@ -66,17 +66,17 @@ gui=(
 say "Linking configs for '$USER'"
 
 for base_item in "${base[@]}"; do
-    link_config "$HOME" "$base_item"
+    link_config "$base_item"
 done
 
 if ! is_root_user; then
     for user_item in "${user[@]}"; do
-        link_config "$HOME" "$user_item"
+        link_config "$user_item"
     done
 
     if is_gui_env; then
         for gui_item in "${gui[@]}"; do
-            link_config "$HOME" "$gui_item"
+            link_config "$gui_item"
         done
     fi
 fi

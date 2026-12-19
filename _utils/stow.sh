@@ -5,11 +5,11 @@ link_config() {
         err "'stow' is not installed or not in \$PATH"
     fi
 
-    local user=$1
-    local target=$2
+    local target=$1
+    local user=${2:-$HOME}
 
-    if [ -z "$user" ] || [ -z "$target" ]; then
-        err "Both args required for 'stow' to link"
+    if [ -z "$target" ]; then
+        err "Target arg required for 'stow' to link"
     fi
 
     # -v: Verbose, -R: Restow, -t: Target
