@@ -5,6 +5,9 @@ export XDG_CACHE_HOME="$HOME/.cache"
 # Zsh config root; also valid when loaded as ~/.zshenv
 ZSH_CONFIG="${ZSH_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/zsh}"
 
+# Keep PATH free of duplicate entries across shells and modules
+typeset -U PATH
+
 # List local executables
 export PATH="$HOME/.local/bin:$PATH"
 
