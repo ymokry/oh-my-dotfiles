@@ -25,6 +25,8 @@ keep_sudo_active() {
         sleep 60
         kill -0 "$$" 2>/dev/null || exit 0
     done &
+    SUDO_KEEPALIVE_PID=$!
+    trap 'kill "$SUDO_KEEPALIVE_PID" 2>/dev/null || true' EXIT
 }
 
 get_host() {
