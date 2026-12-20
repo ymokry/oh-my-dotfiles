@@ -11,7 +11,7 @@ if [[ ! -x "$brew_prefix/bin/brew" ]]; then
     export NONINTERACTIVE=1
 
     # Download and execute 'brew' installer
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh | /bin/bash
 
     say "Brew installation is finished"
 fi
