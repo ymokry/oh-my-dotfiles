@@ -53,7 +53,6 @@ cask "zen"
 cask "zoom"
 
 mas "1Password for Safari", id: 1569813296
-mas "Magnet", id: 441258766
 mas "Proton Pass for Safari", id: 6502835663
 mas "WhatsApp", id: 310633997
 mas "WireGuard", id: 1451685025

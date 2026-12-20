@@ -41,8 +41,8 @@ fi
 # Tools needed for the remaining steps (installed by the fresh-setup
 # modules above on a new machine)
 for dependency in git stow; do
-    command -v "$dependency" >/dev/null 2>&1 \
-        || err "'$dependency' is not installed. Run: brew install $dependency"
+    command -v "$dependency" >/dev/null 2>&1 ||
+        err "'$dependency' is not installed. Run: brew install $dependency"
 done
 
 # Runtime paths stay in HOME; refuse to link them if git tracks them.
@@ -91,6 +91,7 @@ gui=(
     ghostty
     hex
     karabiner
+    spaceman
     ssh
 )
 
