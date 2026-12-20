@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+# vim: ft=tmux
 
 # Reload config
 bind -N "reload config" R source-file ~/.config/tmux/tmux.conf \; display-message "tmux config reloaded"

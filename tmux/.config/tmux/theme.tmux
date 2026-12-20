@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+# vim: ft=tmux
 
 # Colors
 set -gq @th_bg "#1A1B26" # Background
