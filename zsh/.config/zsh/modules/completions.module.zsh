@@ -17,7 +17,7 @@
     # can capture the unambiguous prefix
     zstyle ':completion:*' menu no
     # Preview directory's content when using cd (including zoxide's cd wrapper)
-    zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza --all --tree --color=always -- "$realpath"'
+    zstyle ':fzf-tab:complete:cd:*' fzf-preview 'if command -v eza &>/dev/null; then eza --all --tree --color=always -- "$realpath"; else ls -la -- "$realpath"; fi'
     # To make 'fzf-tab' follow $FZF_DEFAULT_OPTS
     zstyle ':fzf-tab:*' use-fzf-default-opts yes
 
