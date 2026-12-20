@@ -15,7 +15,7 @@ brew_file="$OMD/brew/.config/brew/Brewfile"
 
 # Set pre-installation ENVs
 if grep -q 'docker' "$brew_file"; then
-    export DOCKER_CONFIG="$HOME/.local/share/docker"
+    export DOCKER_CONFIG="${XDG_DATA_HOME:-$HOME/.local/share}/docker"
 fi
 
 brew bundle install --quiet --file="$brew_file"
