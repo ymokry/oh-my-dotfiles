@@ -10,6 +10,11 @@ set -gq @th_ca "#27A1B9" # Cyan
 # Sets the style for copy/selection mode
 set -g mode-style "bg=#{@th_hl},fg=#{@th_fg}"
 
+# Sets the style for copy-mode search, current match, and mark highlights
+setw -g copy-mode-match-style "bg=#{@th_hl},fg=#{@th_fg}"
+setw -g copy-mode-current-match-style "bg=#{@th_og},fg=#{@th_bg}"
+setw -g copy-mode-mark-style "bg=#{@th_ca},fg=#{@th_bg}"
+
 # Sets the style for command/message line
 set -g message-style "bg=#{@th_hl},fg=#{@th_fg}"
 set -g message-command-style "bg=#{@th_hl},fg=#{@th_fg}"
