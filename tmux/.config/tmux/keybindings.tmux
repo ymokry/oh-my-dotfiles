@@ -5,13 +5,13 @@ bind R source-file ~/.config/tmux/tmux.conf
 
 # Move around panes
 unbind Left
-bind h select-pane -L
+bind -r h select-pane -L
 unbind Down
-bind j select-pane -D
+bind -r j select-pane -D
 unbind Up
-bind k select-pane -U
+bind -r k select-pane -U
 unbind Right
-bind l select-pane -R
+bind -r l select-pane -R
 
 # Split horizontally in CWD
 unbind %
