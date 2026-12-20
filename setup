@@ -65,6 +65,7 @@ git -C "$OMD" submodule update
 # List of directories to be synced
 # with all users, including root
 base=(
+    aws
     bat
     bin
     lazygit
