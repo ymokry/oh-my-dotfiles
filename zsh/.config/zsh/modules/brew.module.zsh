@@ -16,7 +16,7 @@
         done
     fi
 
-    if [[ -n "$brew_bin" ]]; then
+    if [[ -n "$brew_bin" && -z "$HOMEBREW_PREFIX" ]]; then
         eval "$("$brew_bin" shellenv)"
     fi
 }
