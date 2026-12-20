@@ -1,0 +1,11 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y zsh shellcheck
+      - run: ./_scripts/check-zsh.sh
+      - run: bash -n setup install _utils/*.sh _setup/*.sh _setup/modules/*.sh
+      - run: shellcheck setup install _utils/*.sh _setup/*.sh _setup/modules/*.sh _scripts/*.sh

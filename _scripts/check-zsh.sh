@@ -4,7 +4,7 @@
 
 set -eu
 
-REPO_ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+REPO_ROOT="$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)"
 ZSH_CONFIG="$REPO_ROOT/zsh/.config/zsh"
 
 check_files() {
