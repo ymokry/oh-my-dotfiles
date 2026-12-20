@@ -5,7 +5,7 @@ set -Eeuo pipefail
 IFS=$'\n\t'
 
 OMD="${XDG_CONFIG_HOME:-$HOME/.config}/oh-my-dotfiles"
-OMD_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/oh-my-dotfiles"
+OMD_STATE="${XDG_STATE_HOME:-$HOME/.local/state}/oh-my-dotfiles"
 
 # Include shared helpers
 # shellcheck source=_utils/shared.sh
@@ -16,9 +16,6 @@ source "$OMD/_utils/setup.sh"
 source "$OMD/_utils/stow.sh"
 
 trap 'err "setup failed at line $LINENO"' ERR
-
-# Check cache directory
-mkdir -p "$OMD_CACHE"
 
 # All relative operations ('stow', 'git submodule') must run from the repo root
 cd "$OMD"
