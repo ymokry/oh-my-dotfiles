@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Reload config
-bind R source-file ~/.config/tmux/tmux.conf
+bind R source-file ~/.config/tmux/tmux.conf \; display-message "tmux config reloaded"
 
 # Move around panes
 unbind Left
