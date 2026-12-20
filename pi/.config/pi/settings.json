@@ -5,6 +5,7 @@
   "defaultProvider": "opencode-go",
   "defaultModel": "deepseek-v4.1-flash",
   "packages": [
+    "./local/bili-lane-fix",
     "npm:@dietrichgebert/ponytail",
     "npm:agent-ste",
     "npm:billion-context"

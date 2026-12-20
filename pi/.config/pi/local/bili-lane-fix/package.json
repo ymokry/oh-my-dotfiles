@@ -1,0 +1,10 @@
+{
+  "name": "bili-lane-fix",
+  "private": true,
+  "type": "module",
+  "pi": {
+    "extensions": [
+      "./extension.ts"
+    ]
+  }
+}
