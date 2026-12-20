@@ -14,7 +14,7 @@ end
 -- Load debug command to @l register for JS/TS files
 vim.api.nvim_create_autocmd('FileType', {
   group = augroup 'js_debug',
-  pattern = { 'javascript', 'typescript' },
+  pattern = { 'javascript', 'typescript', 'javascriptreact', 'typescriptreact' },
   callback = function()
     local esc_key = vim.api.nvim_replace_termcodes('<Esc>', true, true, true)
 
