@@ -4,9 +4,5 @@
     "theme": "tokyonight",
     "defaultProvider": "opencode-go",
     "defaultModel": "deepseek-v4.1-flash",
-    "packages": [
-        "npm:@dietrichgebert/ponytail",
-        "npm:agent-ste",
-        "npm:pi-vimmode"
-    ]
+    "packages": ["npm:@dietrichgebert/ponytail", "npm:agent-ste"]
 }
