@@ -1,32 +1,32 @@
 #!/usr/bin/env bash
 
 # Reload config
-bind R source-file ~/.config/tmux/tmux.conf \; display-message "tmux config reloaded"
+bind -N "reload config" R source-file ~/.config/tmux/tmux.conf \; display-message "tmux config reloaded"
 
 # Move around panes
 unbind Left
-bind -r h select-pane -L
+bind -r -N "select pane left" h select-pane -L
 unbind Down
-bind -r j select-pane -D
+bind -r -N "select pane down" j select-pane -D
 unbind Up
-bind -r k select-pane -U
+bind -r -N "select pane up" k select-pane -U
 unbind Right
-bind -r l select-pane -R
+bind -r -N "select pane right" l select-pane -R
 
 # Split horizontally in CWD
 unbind %
-bind \\ split-window -h -c "#{pane_current_path}"
+bind -N "split pane right" \\ split-window -h -c "#{pane_current_path}"
 
 # Split vertically in CWD
 unbind \"
-bind - split-window -v -c "#{pane_current_path}"
+bind -N "split pane down" - split-window -v -c "#{pane_current_path}"
 
 # Preserve tmux defaults clobbered by pane navigation and split bindings
-bind C-l last-window
-bind C-d delete-buffer
+bind -N "last window" C-l last-window
+bind -N "delete buffer" C-d delete-buffer
 
 # New window in CWD
-bind c new-window -c "#{pane_current_path}"
+bind -N "new window" c new-window -c "#{pane_current_path}"
 
 # Vi-style text selection
-bind -T copy-mode-vi v send-keys -X begin-selection
+bind -T copy-mode-vi -N "begin selection" v send-keys -X begin-selection
