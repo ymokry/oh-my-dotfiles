@@ -9,7 +9,8 @@ curl -sSf -L https://raw.githubusercontent.com/ymokry/oh-my-dotfiles/main/instal
 
 - Installer requires `curl`, `unzip`, and `bash`.
 - `setup` requires `git` and `stow`; it initializes/updates git submodules and links configs with stow.
-- Plugins under `zsh/.config/zsh/plugins` are git submodules; initialize them with `git submodule update --init` or run `setup`.
+- Plugins under `zsh/.config/zsh/plugins` are git submodules. Initialize them with `git submodule update --init` or run `setup`.
+- tmux plugins use tpm and install into `~/.config/tmux/plugins` on the first tmux start. The directory is gitignored. Press `prefix + I` to install plugins manually.
 
 ## Stow layout and secrets
 
