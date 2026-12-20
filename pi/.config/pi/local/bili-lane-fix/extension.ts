@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
@@ -8,16 +8,20 @@ const chunksDir: string = join(piDir, "npm", "node_modules", "billion-context", 
 const buggy: string = 'if(typeof msg.role!=="string"||msg.role==="tool"||msg.role==="function")return false;';
 const fixed: string = 'if(msg.role!=="user"&&msg.role!=="assistant")return false;';
 
-try {
-  for (const name of readdirSync(chunksDir)) {
-    if (!name.endsWith(".js")) continue;
-    const file: string = join(chunksDir, name);
-    const source: string = readFileSync(file, "utf8");
-    if (!source.includes(buggy)) continue;
-    writeFileSync(file, source.replaceAll(buggy, fixed));
+if (existsSync(chunksDir)) {
+  try {
+    for (const name of readdirSync(chunksDir)) {
+      if (!name.endsWith(".js")) continue;
+      const file: string = join(chunksDir, name);
+      const source: string = readFileSync(file, "utf8");
+      if (!source.includes(buggy)) continue;
+      const tmp: string = `${file}.${process.pid}.tmp`;
+      writeFileSync(tmp, source.replaceAll(buggy, fixed));
+      renameSync(tmp, file);
+    }
+  } catch (error) {
+    console.warn("bili-lane-fix: failed to patch billion-context", error);
   }
-} catch {
-  // billion-context is not installed.
 }
 
 export default function biliLaneFix(): void {}
