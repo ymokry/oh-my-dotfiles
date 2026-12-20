@@ -48,7 +48,7 @@ blocks:
             foreground: p:cyan
             type: git
             template: "[ {{ .HEAD }} ]"
-            option:
+            options:
                 branch_icon: " "
           - style: plain
             background: transparent
