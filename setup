@@ -44,6 +44,21 @@ for dependency in git stow; do
     command -v "$dependency" >/dev/null 2>&1 || err "'$dependency' is required but not installed"
 done
 
+# Runtime paths stay in HOME; refuse to link them if git tracks them.
+runtime_paths=(
+    "pi/.config/pi/sessions"
+    "pi/.config/pi/models-store.json"
+    "pi/.config/pi/npm"
+    "ssh/.ssh/known_hosts"
+    "tmux/.config/tmux/plugins"
+)
+
+for runtime_path in "${runtime_paths[@]}"; do
+    if [[ -n "$(git -C "$OMD" ls-files -- "$runtime_path")" ]]; then
+        err "runtime path is tracked in git: $runtime_path"
+    fi
+done
+
 # Make sure all submodules
 # are pulled and updated
 git -C "$OMD" submodule init
