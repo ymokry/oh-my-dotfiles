@@ -1,6 +1,7 @@
 # Oh My Dotfiles
 
 To load and run the installer on a fresh system, run:
+
 ```sh
 curl --proto '=https' --tlsv1.2 -sSf -L https://raw.githubusercontent.com/ymokry/oh-my-dotfiles/main/install | sh -s
 ```
@@ -21,6 +22,10 @@ The optional `zsh/.config/zsh/.secret.zshenv` file is gitignored. `.zshenv`
 sources it only if the current user owns it and it has no group/world
 permissions. Use `chmod 600` on it. Otherwise, `.zshenv` refuses it with a
 warning.
+
+All secret keys must use an `op://` reference if possible.
+A `!` command reference that resolves a key is also safe.
+Storing a raw key is a security violation and must be fixed.
 
 ## Installer trust
 
@@ -49,6 +54,7 @@ suppression while debugging.
 ## Development checks
 
 - Syntax-check zsh config: `_scripts/check-zsh.sh`
+- Scan tracked files for raw keys: `_scripts/check-secrets.sh`
 - Profile shell startup: `ZSH_PROFILE=1 zsh -i`
 - ShellCheck, if installed, is only used for bash/sh setup scripts. ShellCheck
   does not support zsh files.
