@@ -8,7 +8,6 @@ font-thicken = true
 adjust-cell-height = 12.5%
 
 # Title bar
-title = " "
 macos-titlebar-style = hidden
 macos-titlebar-proxy-icon = hidden
 macos-auto-secure-input = true
