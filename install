@@ -24,7 +24,7 @@ if [ ! -d "$OMD_INSTALLATION" ]; then
     archive=$(mktemp "${TMPDIR:-/tmp}/oh-my-dotfiles.XXXXXX.zip")
     trap 'rm -f "$archive"' 0
 
-    curl -fsSL "https://github.com/ymokry/$OMD_REPOSITORY/archive/$OMD_REPOSITORY_BRANCH.zip" \
+    curl -fsSL --proto '=https' --tlsv1.2 "https://github.com/ymokry/$OMD_REPOSITORY/archive/$OMD_REPOSITORY_BRANCH.zip" \
         -o "$archive" || err "failed to download repository archive"
 
     mkdir -p "$OMD_CONFIG_HOME"

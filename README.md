@@ -2,39 +2,46 @@
 
 To load and run the installer on a fresh system, run:
 ```sh
-curl -sSf -L https://raw.githubusercontent.com/ymokry/oh-my-dotfiles/main/install | sh -s
+curl --proto '=https' --tlsv1.2 -sSf -L https://raw.githubusercontent.com/ymokry/oh-my-dotfiles/main/install | sh -s
 ```
 
 ## Requirements and setup
 
-- Installer requires `curl`, `unzip`, and `bash`.
-- `setup` requires `git` and `stow`; it initializes/updates git submodules and links configs with stow.
+- The installer needs `curl`, `unzip`, and `bash`.
+- `setup` needs `git` and `stow`. It initializes git submodules and links configs with stow.
 - Plugins under `zsh/.config/zsh/plugins` are git submodules. Initialize them with `git submodule update --init` or run `setup`.
 - tmux plugins use tpm and install into `~/.config/tmux/plugins` on the first tmux start. The directory is gitignored. Press `prefix + I` to install plugins manually.
 
 ## Stow layout and secrets
 
-The `zsh` package exposes `.zshrc`, `.zshenv`, `.hushlogin`, and
-`.config/zsh`. Package-root symlinks `zsh/.zshrc` and `zsh/.zshenv` point into
-`.config/zsh/` consistently.
+The `zsh` package exposes `.zshrc`, `.zshenv`, `.hushlogin`, and `.config/zsh`.
+Package-root symlinks `zsh/.zshrc` and `zsh/.zshenv` point into `.config/zsh/`.
 
-The optional `zsh/.config/zsh/.secret.zshenv` file is gitignored and sourced by
-`.zshenv` only if it is owned by the current user and has no group/world
-permissions (`chmod 600` recommended); otherwise it is refused with a warning.
+The optional `zsh/.config/zsh/.secret.zshenv` file is gitignored. `.zshenv`
+sources it only if the current user owns it and it has no group/world
+permissions. Use `chmod 600` on it. Otherwise, `.zshenv` refuses it with a
+warning.
+
+## Installer trust
+
+The installer and fresh setup download and run current upstream scripts from
+GitHub, Homebrew, bun, and rustup. They do not pin versions or checksums. The
+tmux config also clones tpm and plugins from upstream on first start. Run the
+install command only if you trust those sources.
 
 ## Zsh configuration
 
 The zsh setup is split into two layers:
 
-- **`.zshenv`** (process-wide, loaded by every zsh): XDG defaults, PATH,
-  secrets, toolchain environment (Homebrew, editor, Go, Rust, Yarn, Bun,
-  Docker, pi), and `override.env.zsh` for platform-specific environment
-  overrides.
-- **`.zshrc`** (interactive only): history options, aliases/functions,
-  keybindings, prompt, completions, and deferred plugin integrations.
+- **`.zshenv`** (process-wide, loaded by every zsh): XDG defaults, PATH, and
+  secrets. It also sets toolchain environment for Homebrew, editor, Go, Rust,
+  Yarn, Bun, Docker, and pi. It sources `override.env.zsh` for platform-specific
+  environment overrides.
+- **`.zshrc`** (interactive only): history options, aliases, functions,
+  keybindings, prompt, and completions. It loads deferred plugin integrations.
 
-Environment-only modules are `source`d from `.zshenv`; interactive modules
-are loaded from `.zshrc` (sync or via `zsh-defer`). Gitignored optional hooks:
+Environment-only modules are `source`d from `.zshenv`. Interactive modules are
+loaded from `.zshrc` (sync or with `zsh-defer`). Gitignored optional hooks are
 `override.env.zsh` for environment overrides and `override.zsh` for late
 interactive overrides. Set `ZSH_DEBUG=1` to disable `zsh-defer` output
 suppression while debugging.
@@ -43,5 +50,5 @@ suppression while debugging.
 
 - Syntax-check zsh config: `_scripts/check-zsh.sh`
 - Profile shell startup: `ZSH_PROFILE=1 zsh -i`
-- ShellCheck, if installed, is only used for bash/sh setup scripts; zsh files
-  are not supported by ShellCheck.
+- ShellCheck, if installed, is only used for bash/sh setup scripts. ShellCheck
+  does not support zsh files.

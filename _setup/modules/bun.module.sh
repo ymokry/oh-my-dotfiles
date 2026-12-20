@@ -6,7 +6,7 @@ if ! command -v bun &>/dev/null; then
 
     export BUN_INSTALL="$HOME/.local/share/bun"
 
-    curl -fsSL https://bun.sh/install | bash
+    curl --proto '=https' --tlsv1.2 -fsSL https://bun.sh/install | bash
 
     say "Bun installation is finished"
 fi
