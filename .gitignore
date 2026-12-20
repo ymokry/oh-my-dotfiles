@@ -12,8 +12,9 @@ tmux/.config/tmux/plugins/
 # Managed by 'ya'
 yazi/.config/yazi/plugins/
 
-# SSH
-ssh/.ssh
+# SSH: track only the shared config; ignore keys and runtime files
+ssh/.ssh/*
+!ssh/.ssh/config
 
 # PI
 pi/.config/pi/sessions
