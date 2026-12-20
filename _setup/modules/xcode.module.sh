@@ -5,7 +5,7 @@ if ! xcode-select -p &>/dev/null; then
     say "Installing Xcode Command Line Tools"
 
     if [[ "$(get_host_arch)" == arm ]]; then
-        softwareupdate --install-rosetta --agree-to-license
+        sudo softwareupdate --install-rosetta --agree-to-license
     fi
 
     xcode-select --install
