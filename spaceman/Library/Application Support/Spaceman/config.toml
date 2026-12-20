@@ -1,9 +1,88 @@
 # Spaceman configuration.
 version = 1
 
+[settings]
+trackpad_swipe_fingers = 4
+mouse_follows_focus = "display"
+
 [settings.gaps]
 inner = 8
-top = 8
-bottom = 8
-left = 8
-right = 8
+top = 4
+bottom = 4
+left = 4
+right = 4
+
+[[rules]]
+bundle_id = "com.apple.Safari"
+action = "route"
+workspace = 1
+
+[[rules]]
+bundle_id = "com.mitchellh.ghostty"
+action = "route"
+workspace = 2
+
+[[rules]]
+bundle_id = "com.microsoft.teams2"
+action = "route"
+workspace = 4
+
+[[rules]]
+bundle_id = "ru.keepcoder.Telegram"
+action = "route"
+workspace = 3
+
+[[rules]]
+bundle_id = "com.apple.finder"
+action = "float"
+
+[[rules]]
+bundle_id = "ch.protonmail.desktop"
+action = "route"
+workspace = 6
+
+[[rules]]
+bundle_id = "net.whatsapp.WhatsApp"
+action = "route"
+workspace = 3
+
+[[rules]]
+bundle_id = "app.zen-browser.zen"
+action = "route"
+workspace = 1
+
+[[rules]]
+bundle_id = "com.hnc.Discord"
+action = "route"
+workspace = 5
+
+[[rules]]
+bundle_id = "com.spotify.client"
+action = "route"
+workspace = 6
+
+[[rules]]
+bundle_id = "me.proton.lumo-app"
+action = "route"
+workspace = 4
+
+[[rules]]
+bundle_id = "com.macpaw.CleanMyMac5"
+action = "float"
+
+[[rules]]
+bundle_id = "com.linguee.DeepLCopyTranslator"
+action = "float"
+
+[[rules]]
+bundle_id = "us.zoom.xos"
+action = "route"
+workspace = 5
+
+[[rules]]
+bundle_id = "com.apple.systempreferences"
+action = "float"
+
+[[workspaces]]
+workspace = 2
+monitor = "secondary"
