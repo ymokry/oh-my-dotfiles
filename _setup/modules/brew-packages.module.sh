@@ -2,8 +2,10 @@
 # Install brew packages
 
 # Make sure 'brew' command is available
+brew_prefix="$(get_brew_prefix)"
+
 if ! command -v brew >/dev/null 2>&1; then
-    eval "$(/opt/homebrew/bin/brew shellenv)"
+    eval "$("$brew_prefix/bin/brew" shellenv)"
 fi
 
 say "Installing 'brew' packages"

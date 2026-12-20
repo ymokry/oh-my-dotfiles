@@ -43,6 +43,13 @@ get_host_arch() {
     esac
 }
 
+get_brew_prefix() {
+    case "$(get_host_arch)" in
+    arm) printf '/opt/homebrew\n' ;;
+    x86) printf '/usr/local\n' ;;
+    esac
+}
+
 get_host_name() {
     local host
     host=$(get_host)
