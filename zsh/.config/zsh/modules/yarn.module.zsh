@@ -3,8 +3,6 @@
 
     # Classic: global packages dir. Berry: globalFolder (metadata, plugins, etc.)
     export YARN_GLOBAL_FOLDER="$yarn_home"
-    # Classic only: global executables go to $YARN_PREFIX/bin
-    export YARN_PREFIX="$yarn_home"
 
     # Both: downloaded package cache
     export YARN_CACHE_FOLDER="${XDG_CACHE_HOME:-$HOME/.cache}/yarn"
@@ -16,5 +14,5 @@
     export YARN_ENABLE_MIRROR="false"
 
     # Globally installed executables
-    path_prepend "$YARN_PREFIX/bin"
+    path_prepend "$yarn_home/bin"
 }
