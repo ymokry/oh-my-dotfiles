@@ -72,7 +72,7 @@ action = "float"
 
 [[rules]]
 bundle_id = "com.linguee.DeepLCopyTranslator"
-action = "float"
+action = "pin"
 
 [[rules]]
 bundle_id = "us.zoom.xos"
@@ -81,6 +81,10 @@ workspace = 5
 
 [[rules]]
 bundle_id = "com.apple.systempreferences"
+action = "float"
+
+[[rules]]
+bundle_id = "com.wireguard.macos"
 action = "float"
 
 [[workspaces]]
