@@ -1,13 +1,11 @@
 # Node
-npm-debug.log
 node_modules
 
-# VsCode
+# VSCode
 .vscode
 
 # General
 log
 *.log
 .DS_Store
-.vscode
 knip.json
