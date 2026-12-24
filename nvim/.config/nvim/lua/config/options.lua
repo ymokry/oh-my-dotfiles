@@ -12,3 +12,6 @@ vim.wo.listchars = 'tab:» ,trail:·,nbsp:␣'
 
 -- Preview substitutions live as you type
 vim.o.inccommand = 'split'
+
+-- Switch to EmmyLua Analyzer
+vim.g.lazyvim_lua_lsp = 'emmylua_ls'
